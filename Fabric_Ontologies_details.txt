@@ -1,0 +1,278 @@
+Python Library Documentation: package simplepbi.fabric.ontologies in simplepbi.fabric
+
+NAME
+    simplepbi.fabric.ontologies
+
+DESCRIPTION
+    .
+               @@@@@@@@@@
+           @@@@..........@@@@
+        @@@         .        @@@
+      @@.           .         . @@
+     @  .     _     .         .   @
+    @........| |...................@    *********************************************
+    @      . | |   _____  .        @
+    @      . | |  |  __ \ .        @    La Data Web
+    @      . | |__| |  | |.   ***  @
+    @........|____| |  | |...*   *.@    Copyright © 2025 Ignacio Barrau
+    @   .       . | |__| |. *     *@
+    @   .       . |_____/ . *     *@    *********************************************
+    @   .       .         . *     *@
+    @   .       .         . *******@
+    @@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+
+PACKAGE CONTENTS
+
+
+CLASSES
+    builtins.object
+        Ontology
+
+    class Ontology(builtins.object)
+     |  Ontology(token)
+     |
+     |  Simple library to use the api and obtain ontologies item from it.
+     |
+     |  Methods defined here:
+     |
+     |  __init__(self, token)
+     |      Create a simplePBI object to request fabric ontologies item API
+     |      Args:
+     |          token: String
+     |              Bearer Token to use the Rest API
+     |
+     |  build_ontology_parts(self, item_path, format='tmdl')
+     |      Builds the ontology definition parts from the files in a local folder.
+     |      ### Parameters
+     |      ----
+     |      item_path: str
+     |          Path to the local ontology folder.
+     |      format: str
+     |          The local file format: tmdl (default) for the new experience or json for the old experience.
+     |          TMDL includes documented root .tmdl files and tables/metrics/entities/namespaces/rules .tmdl parts.
+     |          JSON includes definition.json and documented EntityTypes/RelationshipTypes definition and configuration parts.
+     |          Both formats include root .platform when present. Git, editor and build folders are skipped.
+     |      ### Returns
+     |      ----
+     |      List:
+     |          Sorted parts with path, Base64 payload and payloadType to use in update_ontology_definition.
+     |
+     |  create_ontology(self, workspace_id, displayName, description=None, definition=None, sensitivity_label_settings=None)
+     |      Creates an ontology in the specified workspace.
+     |      ### Parameters
+     |      ----
+     |      workspace_id: str uuid
+     |          The workspace id. You can take it from Fabric URL
+     |      displayName: str
+     |          The ontology display name.
+     |      description: str
+     |          The ontology description. Max length is 256 characters.
+     |      definition: dict
+     |          The ontology definition with format and parts. Use build_ontology_parts to build the parts.
+     |      sensitivity_label_settings: dict
+     |          Sensitivity label settings of the item.
+     |      ### Returns
+     |      ----
+     |      Response object from requests library. 201 Created or 202 Accepted
+     |
+     |  create_ontology_version(self, workspace_id, ontology_id, displayName, description=None, creation_source=None)
+     |      Creates a snapshot of the current ontology definition. (Preview/beta API)
+     |      ### Parameters
+     |      ----
+     |      workspace_id: str uuid
+     |          The workspace id. You can take it from Fabric URL
+     |      ontology_id: str uuid
+     |          The ontology id. You can take it from Fabric URL
+     |      displayName: str
+     |          The version display name. Maximum length is 100 characters; it need not be unique.
+     |      description: str
+     |          The version description. Maximum length is 500 characters.
+     |      creation_source: str
+     |          The source creating the version. Options: Manual (service default), Automatic.
+     |      ### Returns
+     |      ----
+     |      Response object from requests library. 201 Created or 202 Accepted
+     |
+     |  delete_ontology(self, workspace_id, ontology_id, hard_delete=None)
+     |      Deletes the specified ontology from the specified workspace.
+     |      ### Parameters
+     |      ----
+     |      workspace_id: str uuid
+     |          The workspace id. You can take it from Fabric URL
+     |      ontology_id: str uuid
+     |          The ontology id. You can take it from Fabric URL
+     |      hard_delete: bool
+     |          If True, the ontology is permanently deleted. If None, Fabric default behavior is used.
+     |      ### Returns
+     |      ----
+     |      Response object from requests library. 200 OK
+     |
+     |  delete_ontology_version(self, workspace_id, ontology_id, version_id)
+     |      Permanently deletes the specified ontology version. (Preview/beta API)
+     |      ### Parameters
+     |      ----
+     |      workspace_id: str uuid
+     |          The workspace id. You can take it from Fabric URL
+     |      ontology_id: str uuid
+     |          The ontology id. You can take it from Fabric URL
+     |      version_id: str uuid
+     |          The version id. You can take it from the list ontology versions response.
+     |      ### Returns
+     |      ----
+     |      Response object from requests library. 200 OK
+     |
+     |  get_ontology(self, workspace_id, ontology_id)
+     |      Returns properties of the specified ontology.
+     |      ### Parameters
+     |      ----
+     |      workspace_id: str uuid
+     |          The workspace id. You can take it from Fabric URL
+     |      ontology_id: str uuid
+     |          The ontology id. You can take it from Fabric URL
+     |      ### Returns
+     |      ----
+     |      Dict:
+     |          A dictionary containing the ontology properties.
+     |
+     |  get_ontology_definition(self, workspace_id, ontology_id, format=None)
+     |      Returns the public definition of the specified ontology. Waits for the long running operation when needed.
+     |      ### Parameters
+     |      ----
+     |      workspace_id: str uuid
+     |          The workspace id. You can take it from Fabric URL
+     |      ontology_id: str uuid
+     |          The ontology id. You can take it from Fabric URL
+     |      format: str
+     |          The definition format. TMDL for the new experience or JSON for the old experience; no API default is documented.
+     |      ### Returns
+     |      ----
+     |      Dict:
+     |          A dictionary containing the ontology definition.
+     |
+     |  get_ontology_version(self, workspace_id, ontology_id, version_id)
+     |      Returns version metadata without snapshot content. (Preview/beta API)
+     |      ### Parameters
+     |      ----
+     |      workspace_id: str uuid
+     |          The workspace id. You can take it from Fabric URL
+     |      ontology_id: str uuid
+     |          The ontology id. You can take it from Fabric URL
+     |      version_id: str uuid
+     |          The version id. You can take it from the list ontology versions response.
+     |      ### Returns
+     |      ----
+     |      Dict:
+     |          A dictionary containing the operation result.
+     |
+     |  list_ontologies(self, workspace_id, recursive=None, root_folder_id=None, return_pandas=False)
+     |      Returns a list of ontologies in the specified workspace getting all the paginated results.
+     |      ### Parameters
+     |      ----
+     |      workspace_id: str uuid
+     |          The workspace id. You can take it from Fabric URL
+     |      recursive: bool
+     |          Lists items in folders and nested folders when True. Fabric default is True.
+     |      root_folder_id: str uuid
+     |          Lists items in the root folder specified. Default is the workspace root.
+     |      return_pandas: bool
+     |          If True, returns a pandas DataFrame. Default is False, returns a dictionary.
+     |      ### Returns
+     |      ----
+     |      Dict:
+     |          A dictionary containing all the ontologies in the workspace.
+     |
+     |  list_ontology_versions(self, workspace_id, ontology_id, return_pandas=False)
+     |      Lists all ontology versions, newest first, without snapshot content. (Preview/beta API)
+     |      ### Parameters
+     |      ----
+     |      workspace_id: str uuid
+     |          The workspace id. You can take it from Fabric URL
+     |      ontology_id: str uuid
+     |          The ontology id. You can take it from Fabric URL
+     |      return_pandas: bool
+     |          If True, returns a pandas DataFrame. Default is False, returns a dictionary.
+     |      ### Returns
+     |      ----
+     |      Dict or pandas.DataFrame:
+     |          All paginated results, optionally as a pandas DataFrame.
+     |
+     |  restore_ontology_version(self, workspace_id, ontology_id, version_id, options=None)
+     |      Restores the selected snapshot over the current ontology definition. (Preview/beta API)
+     |      ### Parameters
+     |      ----
+     |      workspace_id: str uuid
+     |          The workspace id. You can take it from Fabric URL
+     |      ontology_id: str uuid
+     |          The ontology id. You can take it from Fabric URL
+     |      version_id: str uuid
+     |          The version id. You can take it from the list ontology versions response.
+     |      options: dict
+     |          Item-type-defined import options controlling how the stored definition is applied.
+     |      ### Returns
+     |      ----
+     |      Response object from requests library. 200 OK or 202 Accepted
+     |
+     |  update_ontology(self, workspace_id, ontology_id, displayName=None, description=None)
+     |      Updates the properties of the specified ontology.
+     |      ### Parameters
+     |      ----
+     |      workspace_id: str uuid
+     |          The workspace id. You can take it from Fabric URL
+     |      ontology_id: str uuid
+     |          The ontology id. You can take it from Fabric URL
+     |      displayName: str
+     |          The ontology new display name.
+     |      description: str
+     |          The ontology new description. Max length is 256 characters.
+     |      ### Returns
+     |      ----
+     |      Response object from requests library. 200 OK
+     |
+     |  update_ontology_definition(self, workspace_id, ontology_id, parts, format=None, update_metadata=None)
+     |      Overrides the definition of the specified ontology.
+     |      ### Parameters
+     |      ----
+     |      workspace_id: str uuid
+     |          The workspace id. You can take it from Fabric URL
+     |      ontology_id: str uuid
+     |          The ontology id. You can take it from Fabric URL
+     |      parts: list
+     |          The ontology definition parts. Use build_ontology_parts to build them from local files.
+     |      format: str
+     |          The definition format. TMDL for the new experience or JSON for the old experience; no API default is documented.
+     |      update_metadata: bool
+     |          If True, the item metadata is updated with the .platform part.
+     |      ### Returns
+     |      ----
+     |      Response object from requests library. 200 OK or 202 Accepted
+     |
+     |  update_ontology_version(self, workspace_id, ontology_id, version_id, displayName=None, description=None)
+     |      Updates version metadata without changing snapshot content. (Preview/beta API)
+     |      ### Parameters
+     |      ----
+     |      workspace_id: str uuid
+     |          The workspace id. You can take it from Fabric URL
+     |      ontology_id: str uuid
+     |          The ontology id. You can take it from Fabric URL
+     |      version_id: str uuid
+     |          The version id. You can take it from the list ontology versions response.
+     |      displayName: str
+     |          The new version display name. Maximum length is 100 characters.
+     |      description: str
+     |          The version description. Maximum length is 500 characters.
+     |      ### Returns
+     |      ----
+     |      Response object from requests library. 200 OK
+     |
+     |  ----------------------------------------------------------------------
+     |  Data descriptors defined here:
+     |
+     |  __dict__
+     |      dictionary for instance variables
+     |
+     |  __weakref__
+     |      list of weak references to the object
+
+FILE
+    c:\users\ignaciobarrau\documents\github\simplepbi\simplepbi\fabric\ontologies\__init__.py
+

@@ -1,0 +1,261 @@
+Python Library Documentation: package simplepbi.fabric.notebooks in simplepbi.fabric
+
+NAME
+    simplepbi.fabric.notebooks
+
+DESCRIPTION
+    .
+               @@@@@@@@@@
+           @@@@..........@@@@
+        @@@         .        @@@
+      @@.           .         . @@
+     @  .     _     .         .   @
+    @........| |...................@    *********************************************
+    @      . | |   _____  .        @
+    @      . | |  |  __ \ .        @    La Data Web
+    @      . | |__| |  | |.   ***  @
+    @........|____| |  | |...*   *.@    Copyright © 2025 Ignacio Barrau
+    @   .       . | |__| |. *     *@
+    @   .       . |_____/ . *     *@    *********************************************
+    @   .       .         . *     *@
+    @   .       .         . *******@
+    @@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+
+PACKAGE CONTENTS
+
+
+CLASSES
+    builtins.object
+        Notebook
+
+    class Notebook(builtins.object)
+     |  Notebook(token)
+     |
+     |  Simple library to use the api and obtain notebooks item from it.
+     |
+     |  Methods defined here:
+     |
+     |  __init__(self, token)
+     |      Create a simplePBI object to request fabric notebooks item API
+     |      Args:
+     |          token: String
+     |              Bearer Token to use the Rest API
+     |
+     |  build_notebook_parts(self, item_path, format='fabricGitSource')
+     |      Builds the notebook definition parts from the files in a local folder.
+     |      ### Parameters
+     |      ----
+     |      item_path: str
+     |          Path to the local notebook folder. Git, editor and build folders are skipped.
+     |      format: str
+     |          fabricGitSource (default) includes root notebook-content.py/.scala/.r/.sql; ipynb includes root *.ipynb. Both include root .platform.
+     |      ### Returns
+     |      ----
+     |      List:
+     |          A sorted list of parts with path, Base64 payload and payloadType to use in update_notebook_definition.
+     |
+     |  create_notebook(self, workspace_id, displayName, description=None, definition=None, folder_id=None, sensitivity_label_settings=None)
+     |      Creates a notebook in the specified workspace.
+     |      ### Parameters
+     |      ----
+     |      workspace_id: str uuid
+     |          The workspace id. You can take it from Fabric URL
+     |      displayName: str
+     |          The notebook display name.
+     |      description: str
+     |          The notebook description. Max length is 256 characters.
+     |      definition: dict
+     |          The notebook definition with format and parts. Use build_notebook_parts to build the parts.
+     |      folder_id: str uuid
+     |          The destination folder id. If not specified, the notebook is created in the workspace root.
+     |      sensitivity_label_settings: dict
+     |          Sensitivity label settings of the item.
+     |      ### Returns
+     |      ----
+     |      Response object from requests library. 201 Created or 202 Accepted
+     |
+     |  delete_notebook(self, workspace_id, notebook_id, hard_delete=None)
+     |      Deletes the specified notebook from the specified workspace.
+     |      ### Parameters
+     |      ----
+     |      workspace_id: str uuid
+     |          The workspace id. You can take it from Fabric URL
+     |      notebook_id: str uuid
+     |          The notebook id. You can take it from Fabric URL
+     |      hard_delete: bool
+     |          If True, the notebook is permanently deleted. If None, Fabric default behavior is used.
+     |      ### Returns
+     |      ----
+     |      Response object from requests library. 200 OK
+     |
+     |  get_livy_session(self, workspace_id, notebook_id, livy_id)
+     |      Returns properties of the specified Livy session.
+     |      ### Parameters
+     |      ----
+     |      workspace_id: str uuid
+     |          The workspace id. You can take it from Fabric URL
+     |      notebook_id: str uuid
+     |          The notebook id. You can take it from Fabric URL
+     |      livy_id: str
+     |          The Livy session id. You can take it from the list of Livy sessions
+     |      ### Returns
+     |      ----
+     |      A dictionary containing the operation result.
+     |
+     |  get_notebook(self, workspace_id, notebook_id)
+     |      Returns properties of the specified notebook.
+     |      ### Parameters
+     |      ----
+     |      workspace_id: str uuid
+     |          The workspace id. You can take it from Fabric URL
+     |      notebook_id: str uuid
+     |          The notebook id. You can take it from Fabric URL
+     |      ### Returns
+     |      ----
+     |      Dict:
+     |          A dictionary containing the notebook properties.
+     |
+     |  get_notebook_definition(self, workspace_id, notebook_id, format=None)
+     |      Returns the public definition of the specified notebook. Waits for the long running operation when needed.
+     |      ### Parameters
+     |      ----
+     |      workspace_id: str uuid
+     |          The workspace id. You can take it from Fabric URL
+     |      notebook_id: str uuid
+     |          The notebook id. You can take it from Fabric URL
+     |      format: str
+     |          The definition format. Options: fabricGitSource (default), ipynb
+     |      ### Returns
+     |      ----
+     |      Dict:
+     |          A dictionary containing the notebook definition.
+     |
+     |  get_notebook_job_instance(self, workspace_id, notebook_id, job_instance_id)
+     |      Gets the notebook job instance. (Preview/beta API)
+     |      ### Parameters
+     |      ----
+     |      workspace_id: str uuid
+     |          The workspace id. You can take it from Fabric URL
+     |      notebook_id: str uuid
+     |          The notebook id. You can take it from Fabric URL
+     |      job_instance_id: str uuid
+     |          The job instance id. You can take it from the job Location URL
+     |      ### Returns
+     |      ----
+     |      A dictionary containing the operation result.
+     |
+     |  list_livy_sessions(self, workspace_id, notebook_id, return_pandas=False)
+     |      Lists all Livy sessions for the notebook.
+     |      ### Parameters
+     |      ----
+     |      workspace_id: str uuid
+     |          The workspace id. You can take it from Fabric URL
+     |      notebook_id: str uuid
+     |          The notebook id. You can take it from Fabric URL
+     |      return_pandas: bool
+     |          If True, returns a pandas DataFrame. Default is False, returns a dictionary.
+     |      ### Returns
+     |      ----
+     |      A dictionary containing all results, or a pandas DataFrame when return_pandas is True.
+     |
+     |  list_livy_sessions_preview(self, workspace_id, notebook_id, submitted_date_time=None, end_date_time=None, submitter_id=None, state=None, return_pandas=False)
+     |      Lists all filtered Livy sessions for the notebook. (Preview/beta API)
+     |      ### Parameters
+     |      ----
+     |      workspace_id: str uuid
+     |          The workspace id. You can take it from Fabric URL
+     |      notebook_id: str uuid
+     |          The notebook id. You can take it from Fabric URL
+     |      submitted_date_time: str
+     |          Submitted date time filter in UTC YYYY-MM-DDTHH:mm:ssZ format.
+     |      end_date_time: str
+     |          Ended date time filter in UTC YYYY-MM-DDTHH:mm:ssZ format.
+     |      submitter_id: str uuid
+     |          The id of the user who submitted the session.
+     |      state: str
+     |          Session state: NotStarted, InProgress, Cancelled, Failed, Succeeded or Unknown.
+     |      return_pandas: bool
+     |          If True, returns a pandas DataFrame. Default is False, returns a dictionary.
+     |      ### Returns
+     |      ----
+     |      A dictionary containing all results, or a pandas DataFrame when return_pandas is True.
+     |
+     |  list_notebooks(self, workspace_id, recursive=None, root_folder_id=None, return_pandas=False)
+     |      Returns a list of notebooks in the specified workspace getting all the paginated results.
+     |      ### Parameters
+     |      ----
+     |      workspace_id: str uuid
+     |          The workspace id. You can take it from Fabric URL
+     |      recursive: bool
+     |          Lists items in folders and nested folders when True. Fabric default is True.
+     |      root_folder_id: str uuid
+     |          Lists items in the root folder specified. Default is the workspace root.
+     |      return_pandas: bool
+     |          If True, returns a pandas DataFrame. Default is False, returns a dictionary.
+     |      ### Returns
+     |      ----
+     |      Dict:
+     |          A dictionary containing all the notebooks in the workspace.
+     |
+     |  run_on_demand_notebook(self, workspace_id, notebook_id, execution_data=None, parameters=None)
+     |      Runs an on-demand notebook job using the release API (beta=false).
+     |      ### Parameters
+     |      ----
+     |      workspace_id: str uuid
+     |          The workspace id. You can take it from Fabric URL
+     |      notebook_id: str uuid
+     |          The notebook id. You can take it from Fabric URL
+     |      execution_data: dict
+     |          Notebook execution settings with compute and optional computeConfiguration.
+     |      parameters: list
+     |          Parameters with name, type and value; names must match the casing used in the code cell.
+     |      ### Returns
+     |      ----
+     |      Response object from requests library. 202 Accepted; Location identifies the job instance.
+     |
+     |  update_notebook(self, workspace_id, notebook_id, displayName=None, description=None)
+     |      Updates the properties of the specified notebook.
+     |      ### Parameters
+     |      ----
+     |      workspace_id: str uuid
+     |          The workspace id. You can take it from Fabric URL
+     |      notebook_id: str uuid
+     |          The notebook id. You can take it from Fabric URL
+     |      displayName: str
+     |          The notebook new display name.
+     |      description: str
+     |          The notebook new description. Max length is 256 characters.
+     |      ### Returns
+     |      ----
+     |      Response object from requests library. 200 OK
+     |
+     |  update_notebook_definition(self, workspace_id, notebook_id, parts, format='fabricGitSource', update_metadata=None)
+     |      Overrides the definition of the specified notebook.
+     |      ### Parameters
+     |      ----
+     |      workspace_id: str uuid
+     |          The workspace id. You can take it from Fabric URL
+     |      notebook_id: str uuid
+     |          The notebook id. You can take it from Fabric URL
+     |      parts: list
+     |          The notebook definition parts. Use build_notebook_parts to build them from local files.
+     |      format: str
+     |          The definition format. Options: fabricGitSource (default), ipynb
+     |      update_metadata: bool
+     |          If True, the item metadata is updated with the .platform part.
+     |      ### Returns
+     |      ----
+     |      Response object from requests library. 200 OK or 202 Accepted
+     |
+     |  ----------------------------------------------------------------------
+     |  Data descriptors defined here:
+     |
+     |  __dict__
+     |      dictionary for instance variables
+     |
+     |  __weakref__
+     |      list of weak references to the object
+
+FILE
+    c:\users\ignaciobarrau\documents\github\simplepbi\simplepbi\fabric\notebooks\__init__.py
+

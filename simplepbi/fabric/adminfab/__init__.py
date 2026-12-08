@@ -644,3 +644,184 @@ class Domains():
             print("HTTP Error: ", ex, "\nText: ", ex.response.text)
         except requests.exceptions.RequestException as e:
             print("Request exception: ", e)
+
+class Connections():
+    """Simple library to use the api and obtain admin requests from it.
+    """
+
+    def __init__(self, token):
+        """Create a simplePBI object to request fabric admin API
+        Args:
+            token: String
+                Bearer Token to use the Rest API
+        """
+        self.token = token
+
+    def list_connections(self):
+        """Lists all connections available.
+        ### Returns
+        ----
+        Dict:
+            A dictionary containing all the connections.
+        """
+        try:
+            url = "https://api.fabric.microsoft.com/v1/admin/connections"
+            res = requests.get(url, headers={'Content-Type': 'application/json', "Authorization": "Bearer {}".format(self.token)})
+            res.raise_for_status()
+            data = res.json()
+            while 'continuationToken' in data and data['continuationToken'] != None:
+                url = "https://api.fabric.microsoft.com/v1/admin/connections?continuationToken={}".format(data['continuationToken'])
+                res = requests.get(url, headers={'Content-Type': 'application/json', "Authorization": "Bearer {}".format(self.token)})
+                res.raise_for_status()
+                data.update(res.json())
+                data.pop('continuationToken')
+            return data
+        except requests.exceptions.HTTPError as ex:
+            print("HTTP Error: ", ex, "\nText: ", ex.response.text)
+        except requests.exceptions.RequestException as e:
+            print("Request exception: ", e)
+
+    def list_connection_role_assignment(self, connection_id):
+        """Lists all role assignments for the specified connection.
+        ### Parameters
+        ----
+        connection_id: str uuid
+            The connection id.
+        ### Returns
+        ----
+        Dict:
+            A dictionary containing all the role assignments for the connection.
+        """
+        try:
+            url = "https://api.fabric.microsoft.com/v1/admin/connections/{}/roleAssignments".format(connection_id)
+            res = requests.get(url, headers={'Content-Type': 'application/json', "Authorization": "Bearer {}".format(self.token)})
+            res.raise_for_status()
+            data = res.json()
+            while 'continuationToken' in data and data['continuationToken'] != None:
+                url = "https://api.fabric.microsoft.com/v1/admin/connections/{}/roleAssignments?continuationToken={}".format(connection_id, data['continuationToken'])
+                res = requests.get(url, headers={'Content-Type': 'application/json', "Authorization": "Bearer {}".format(self.token)})
+                res.raise_for_status()
+                data.update(res.json())
+                data.pop('continuationToken')
+            return data
+        except requests.exceptions.HTTPError as ex:
+            print("HTTP Error: ", ex, "\nText: ", ex.response.text)
+        except requests.exceptions.RequestException as e:
+            print("Request exception: ", e)
+
+    def add_connection_role_assignment(self, connection_id, role, principal):
+        """Adds a role assignment for the specified connection.
+        ### Parameters
+        ----
+        connection_id: str uuid
+            The connection id.
+        role: str
+            The role to assign.
+        principal: dict
+            Dict with id and usertype like: {"id": "[User uuid]", "type": "User"}}, type examples: User, ServicePrincipal, Group, etc
+        ### Returns
+        ----
+        Dict:
+            A dictionary containing the result of the role assignment.
+        """
+        try:
+            url = "https://api.fabric.microsoft.com/v1/admin/connections/{}/roleAssignments".format(connection_id)
+            payload = {
+                "principal": principal,
+                "role": role                
+            }
+            res = requests.post(url, json=payload, headers={'Content-Type': 'application/json', "Authorization": "Bearer {}".format(self.token)})
+            res.raise_for_status()
+            return res.json()
+        except requests.exceptions.HTTPError as ex:
+            print("HTTP Error: ", ex, "\nText: ", ex.response.text)
+        except requests.exceptions.RequestException as e:
+            print("Request exception: ", e)
+
+    def delete_connection_role_assignment(self, connection_id, role_assignment_id):
+        """Deletes a role assignment for the specified connection.
+        ### Parameters
+        ----
+        connection_id: str uuid
+            The connection id.
+        role_assignment_id: str uuid
+            The role assignment id to delete.
+        ### Returns
+        ----
+        Dict:
+            A dictionary containing the result of the deletion.
+        """
+        try:
+            url = "https://api.fabric.microsoft.com/v1/admin/connections/{}/roleAssignments/{}".format(connection_id, role_assignment_id)
+            res = requests.delete(url, headers={'Content-Type': 'application/json', "Authorization": "Bearer {}".format(self.token)})
+            res.raise_for_status()
+            return res.json()
+        except requests.exceptions.HTTPError as ex:
+            print("HTTP Error: ", ex, "\nText: ", ex.response.text)
+        except requests.exceptions.RequestException as e:
+            print("Request exception: ", e)
+
+    def delete_connection(self, connection_id):
+        """Deletes the specified connection.
+        ### Parameters
+        ----
+        connection_id: str uuid
+            The connection id.
+        ### Returns
+        ----
+        Dict:
+            A dictionary containing the result of the deletion.
+        """
+        try:
+            url = "https://api.fabric.microsoft.com/v1/admin/connections/{}".format(connection_id)
+            res = requests.delete(url, headers={'Content-Type': 'application/json', "Authorization": "Bearer {}".format(self.token)})
+            res.raise_for_status()
+            return res.json()
+        except requests.exceptions.HTTPError as ex:
+            print("HTTP Error: ", ex, "\nText: ", ex.response.text)
+        except requests.exceptions.RequestException as e:
+            print("Request exception: ", e)
+
+    def get_connection(self, connection_id):
+        """Retrieves the specified connection.
+        ### Parameters
+        ----
+        connection_id: str uuid
+            The connection id.
+        ### Returns
+        ----
+        Dict:
+            A dictionary containing the connection details.
+        """
+        try:
+            url = "https://api.fabric.microsoft.com/v1/admin/connections/{}".format(connection_id)
+            res = requests.get(url, headers={'Content-Type': 'application/json', "Authorization": "Bearer {}".format(self.token)})
+            res.raise_for_status()
+            return res.json()
+        except requests.exceptions.HTTPError as ex:
+            print("HTTP Error: ", ex, "\nText: ", ex.response.text)
+        except requests.exceptions.RequestException as e:
+            print("Request exception: ", e)
+
+    def get_connection_role_assignments(self, connection_id, role_assignment_id):
+        """Retrieves the specified role assignment for a connection.
+        ### Parameters
+        ----
+        connection_id: str uuid
+            The connection id.
+        role_assignment_id: str uuid
+            The role assignment id.
+        ### Returns
+        ----
+        Dict:
+            A dictionary containing the role assignment details.
+        """
+        try:
+            url = "https://api.fabric.microsoft.com/v1/admin/connections/{}/roleAssignments/{}".format(connection_id, role_assignment_id)
+            res = requests.get(url, headers={'Content-Type': 'application/json', "Authorization": "Bearer {}".format(self.token)})
+            res.raise_for_status()
+            return res.json()
+        except requests.exceptions.HTTPError as ex:
+            print("HTTP Error: ", ex, "\nText: ", ex.response.text)
+        except requests.exceptions.RequestException as e:
+            print("Request exception: ", e)

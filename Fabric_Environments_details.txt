@@ -1,0 +1,641 @@
+Python Library Documentation: package simplepbi.fabric.environments in simplepbi.fabric
+
+NAME
+    simplepbi.fabric.environments
+
+DESCRIPTION
+    .
+               @@@@@@@@@@
+           @@@@..........@@@@
+        @@@         .        @@@
+      @@.           .         . @@
+     @  .     _     .         .   @
+    @........| |...................@    *********************************************
+    @      . | |   _____  .        @
+    @      . | |  |  __ \ .        @    La Data Web
+    @      . | |__| |  | |.   ***  @
+    @........|____| |  | |...*   *.@    Copyright © 2025 Ignacio Barrau
+    @   .       . | |__| |. *     *@
+    @   .       . |_____/ . *     *@    *********************************************
+    @   .       .         . *     *@
+    @   .       .         . *******@
+    @@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+
+PACKAGE CONTENTS
+
+
+CLASSES
+    builtins.object
+        Environment
+
+    class Environment(builtins.object)
+     |  Environment(token)
+     |
+     |  Simple library to use the api and obtain environments item from it.
+     |
+     |  Methods defined here:
+     |
+     |  __init__(self, token)
+     |      Create a simplePBI object to request fabric environments item API
+     |      Args:
+     |          token: String
+     |              Bearer Token to use the Rest API
+     |
+     |  build_environment_parts(self, item_path, format=None)
+     |      Builds environment definition parts from the documented files in a local folder.
+     |      ### Parameters
+     |      ----
+     |      item_path: str
+     |          Path to the local environment folder.
+     |      format: str
+     |          No named format is documented. Accepts None (default) or "null", as shown in the definition article.
+     |          Includes root .platform, Setting/Sparkcompute.yml, Libraries/PublicLibraries/environment.yml,
+     |          and .jar, .py, .whl or .tar.gz files directly inside Libraries/CustomLibraries.
+     |          Git, editor and build folders are skipped. Parts are sorted by path.
+     |      ### Returns
+     |      ----
+     |      List:
+     |          Parts with path, Base64 payload and payloadType for update_environment_definition.
+     |
+     |  cancel_publish_environment(self, workspace_id, environment_id)
+     |      Cancel Publish Environment.
+     |      ### Parameters
+     |      ----
+     |      workspace_id: str uuid
+     |          The workspace id. You can take it from Fabric URL
+     |      environment_id: str uuid
+     |          The environment id. You can take it from Fabric URL
+     |      ### Returns
+     |      ----
+     |      Dict:
+     |          A dictionary containing the operation result.
+     |
+     |  create_custom_live_pool_schedule(self, workspace_id, environment_id, configuration, enabled)
+     |      Create Custom Live Pool Schedule.
+     |      ### Parameters
+     |      ----
+     |      workspace_id: str uuid
+     |          The workspace id. You can take it from Fabric URL
+     |      environment_id: str uuid
+     |          The environment id. You can take it from Fabric URL
+     |      configuration: dict
+     |          The schedule configuration. Supports Cron, Daily, Weekly and Monthly schedules.
+     |      enabled: bool
+     |          Whether the schedule is enabled.
+     |      ### Returns
+     |      ----
+     |      Response object from requests library. See the documented success status codes.
+     |
+     |  create_environment(self, workspace_id, displayName, description=None, definition=None, folder_id=None, sensitivity_label_settings=None)
+     |      Create Environment.
+     |      ### Parameters
+     |      ----
+     |      workspace_id: str uuid
+     |          The workspace id. You can take it from Fabric URL
+     |      displayName: str
+     |          The environment display name.
+     |      description: str
+     |          The environment description. Maximum length is 256 characters.
+     |      definition: dict
+     |          The environment public definition with parts and optional format. Use build_environment_parts to build the parts.
+     |      folder_id: str uuid
+     |          The destination folder id. If omitted, the environment is created in the workspace root.
+     |      sensitivity_label_settings: dict
+     |          Sensitivity label settings with labelId and sensitivityLabelApplyStrategy.
+     |      ### Returns
+     |      ----
+     |      Response object from requests library. See the documented success status codes.
+     |
+     |  delete_custom_library(self, workspace_id, environment_id, library_name)
+     |      Delete Custom Library.
+     |      ### Parameters
+     |      ----
+     |      workspace_id: str uuid
+     |          The workspace id. You can take it from Fabric URL
+     |      environment_id: str uuid
+     |          The environment id. You can take it from Fabric URL
+     |      library_name: str
+     |          The custom library name including its extension (.jar, .py, .whl or .tar.gz).
+     |      ### Returns
+     |      ----
+     |      Response object from requests library. See the documented success status codes.
+     |
+     |  delete_custom_library_preview(self, workspace_id, environment_id, library_to_delete)
+     |      (Preview/beta API) Delete Custom Library.
+     |      ### Parameters
+     |      ----
+     |      workspace_id: str uuid
+     |          The workspace id. You can take it from Fabric URL
+     |      environment_id: str uuid
+     |          The environment id. You can take it from Fabric URL
+     |      library_to_delete: str
+     |          The library file name including its extension, or environment.yml.
+     |      ### Returns
+     |      ----
+     |      Response object from requests library. See the documented success status codes.
+     |
+     |  delete_custom_live_pool_schedule(self, workspace_id, environment_id, schedule_id)
+     |      Delete Custom Live Pool Schedule.
+     |      ### Parameters
+     |      ----
+     |      workspace_id: str uuid
+     |          The workspace id. You can take it from Fabric URL
+     |      environment_id: str uuid
+     |          The environment id. You can take it from Fabric URL
+     |      schedule_id: str uuid
+     |          The custom live pool schedule id.
+     |      ### Returns
+     |      ----
+     |      Response object from requests library. See the documented success status codes.
+     |
+     |  delete_environment(self, workspace_id, environment_id, hard_delete=None)
+     |      Delete Environment.
+     |      ### Parameters
+     |      ----
+     |      workspace_id: str uuid
+     |          The workspace id. You can take it from Fabric URL
+     |      environment_id: str uuid
+     |          The environment id. You can take it from Fabric URL
+     |      hard_delete: bool
+     |          If True, permanently deletes the environment. If omitted, Fabric default behavior is used.
+     |      ### Returns
+     |      ----
+     |      Response object from requests library. See the documented success status codes.
+     |
+     |  export_published_external_libraries(self, workspace_id, environment_id)
+     |      Downloads the published external libraries as an environment.yml file.
+     |      ### Parameters
+     |      ----
+     |      workspace_id: str uuid
+     |          The workspace id. You can take it from Fabric URL
+     |      environment_id: str uuid
+     |          The environment id. You can take it from Fabric URL
+     |      ### Returns
+     |      ----
+     |      Bytes:
+     |          The downloaded file content.
+     |
+     |  export_staging_external_libraries(self, workspace_id, environment_id)
+     |      Downloads the staging external libraries as an environment.yml file.
+     |      ### Parameters
+     |      ----
+     |      workspace_id: str uuid
+     |          The workspace id. You can take it from Fabric URL
+     |      environment_id: str uuid
+     |          The environment id. You can take it from Fabric URL
+     |      ### Returns
+     |      ----
+     |      Bytes:
+     |          The downloaded file content.
+     |
+     |  get_custom_live_pool_schedule(self, workspace_id, environment_id, schedule_id)
+     |      Get Custom Live Pool Schedule.
+     |      ### Parameters
+     |      ----
+     |      workspace_id: str uuid
+     |          The workspace id. You can take it from Fabric URL
+     |      environment_id: str uuid
+     |          The environment id. You can take it from Fabric URL
+     |      schedule_id: str uuid
+     |          The custom live pool schedule id.
+     |      ### Returns
+     |      ----
+     |      Dict:
+     |          A dictionary containing the operation result.
+     |
+     |  get_environment(self, workspace_id, environment_id)
+     |      Get Environment.
+     |      ### Parameters
+     |      ----
+     |      workspace_id: str uuid
+     |          The workspace id. You can take it from Fabric URL
+     |      environment_id: str uuid
+     |          The environment id. You can take it from Fabric URL
+     |      ### Returns
+     |      ----
+     |      Dict:
+     |          A dictionary containing the operation result.
+     |
+     |  get_environment_definition(self, workspace_id, environment_id, format=None)
+     |      Get Environment Definition.
+     |      ### Parameters
+     |      ----
+     |      workspace_id: str uuid
+     |          The workspace id. You can take it from Fabric URL
+     |      environment_id: str uuid
+     |          The environment id. You can take it from Fabric URL
+     |      format: str
+     |          The environment definition format. No named format is documented; omit to use the service default.
+     |      ### Returns
+     |      ----
+     |      Dict:
+     |          A dictionary containing the environment definition, waiting for a long running operation when needed.
+     |
+     |  get_pool_activation(self, workspace_id, environment_id, activation_id)
+     |      Get Pool Activation.
+     |      ### Parameters
+     |      ----
+     |      workspace_id: str uuid
+     |          The workspace id. You can take it from Fabric URL
+     |      environment_id: str uuid
+     |          The environment id. You can take it from Fabric URL
+     |      activation_id: str uuid
+     |          The pool activation id.
+     |      ### Returns
+     |      ----
+     |      Dict:
+     |          A dictionary containing the operation result.
+     |
+     |  get_publish_log(self, workspace_id, environment_id)
+     |      Downloads the latest publish driver log. Logs larger than 50 MB are truncated by the service.
+     |      ### Parameters
+     |      ----
+     |      workspace_id: str uuid
+     |          The workspace id. You can take it from Fabric URL
+     |      environment_id: str uuid
+     |          The environment id. You can take it from Fabric URL
+     |      ### Returns
+     |      ----
+     |      Bytes:
+     |          The downloaded file content.
+     |
+     |  get_published_spark_compute(self, workspace_id, environment_id)
+     |      Returns the published Spark compute settings.
+     |      ### Parameters
+     |      ----
+     |      workspace_id: str uuid
+     |          The workspace id. You can take it from Fabric URL
+     |      environment_id: str uuid
+     |          The environment id. You can take it from Fabric URL
+     |      ### Returns
+     |      ----
+     |      Dict:
+     |          A dictionary containing the operation result.
+     |
+     |  get_published_spark_compute_preview(self, workspace_id, environment_id)
+     |      (Preview/beta API) Returns the published Spark compute settings using the beta API.
+     |      ### Parameters
+     |      ----
+     |      workspace_id: str uuid
+     |          The workspace id. You can take it from Fabric URL
+     |      environment_id: str uuid
+     |          The environment id. You can take it from Fabric URL
+     |      ### Returns
+     |      ----
+     |      Dict:
+     |          A dictionary containing the operation result.
+     |
+     |  get_staging_spark_compute(self, workspace_id, environment_id)
+     |      Returns the staging Spark compute settings.
+     |      ### Parameters
+     |      ----
+     |      workspace_id: str uuid
+     |          The workspace id. You can take it from Fabric URL
+     |      environment_id: str uuid
+     |          The environment id. You can take it from Fabric URL
+     |      ### Returns
+     |      ----
+     |      Dict:
+     |          A dictionary containing the operation result.
+     |
+     |  get_staging_spark_compute_preview(self, workspace_id, environment_id)
+     |      (Preview/beta API) Returns the staging Spark compute settings using the beta API.
+     |      ### Parameters
+     |      ----
+     |      workspace_id: str uuid
+     |          The workspace id. You can take it from Fabric URL
+     |      environment_id: str uuid
+     |          The environment id. You can take it from Fabric URL
+     |      ### Returns
+     |      ----
+     |      Dict:
+     |          A dictionary containing the operation result.
+     |
+     |  import_external_libraries(self, workspace_id, environment_id, file_path)
+     |      Uploads environment.yml, replacing all staged external libraries.
+     |      ### Parameters
+     |      ----
+     |      workspace_id: str uuid
+     |          The workspace id. You can take it from Fabric URL
+     |      environment_id: str uuid
+     |          The environment id. You can take it from Fabric URL
+     |      file_path: str
+     |          Path to the local file to upload. The file is opened in binary mode.
+     |      ### Returns
+     |      ----
+     |      Response object from requests library. See the documented success status codes.
+     |
+     |  list_custom_live_pool_schedules(self, workspace_id, environment_id, return_pandas=False)
+     |      Lists all custom live pool schedules, getting all the paginated results.
+     |      ### Parameters
+     |      ----
+     |      workspace_id: str uuid
+     |          The workspace id. You can take it from Fabric URL
+     |      environment_id: str uuid
+     |          The environment id. You can take it from Fabric URL
+     |      return_pandas: bool
+     |          If True, returns a pandas DataFrame. Default is False, returns a dictionary.
+     |      ### Returns
+     |      ----
+     |      Dict or pandas.DataFrame:
+     |          All paginated results, as a dictionary or a DataFrame when return_pandas is True.
+     |
+     |  list_environments(self, workspace_id, recursive=None, root_folder_id=None, return_pandas=False)
+     |      List Environments.
+     |      ### Parameters
+     |      ----
+     |      workspace_id: str uuid
+     |          The workspace id. You can take it from Fabric URL
+     |      recursive: bool
+     |          Lists items in folders and nested folders when True. Fabric default is True.
+     |      root_folder_id: str uuid
+     |          Lists items in the specified root folder. Default is the workspace root.
+     |      return_pandas: bool
+     |          If True, returns a pandas DataFrame. Default is False, returns a dictionary.
+     |      ### Returns
+     |      ----
+     |      Dict or pandas.DataFrame:
+     |          All paginated results, as a dictionary or a DataFrame when return_pandas is True.
+     |
+     |  list_pool_activations(self, workspace_id, environment_id, page_size=None, filter=None, return_pandas=False)
+     |      List Pool Activations.
+     |      ### Parameters
+     |      ----
+     |      workspace_id: str uuid
+     |          The workspace id. You can take it from Fabric URL
+     |      environment_id: str uuid
+     |          The environment id. You can take it from Fabric URL
+     |      page_size: int
+     |          The requested number of activations per page. The server may return fewer items.
+     |      filter: str
+     |          An activation state expression, such as state eq 'Failed'. States: NotStarted, InProgress, Succeeded, Failed, Cancelled, Unknown.
+     |      return_pandas: bool
+     |          If True, returns a pandas DataFrame. Default is False, returns a dictionary.
+     |      ### Returns
+     |      ----
+     |      Dict or pandas.DataFrame:
+     |          All paginated results, as a dictionary or a DataFrame when return_pandas is True.
+     |
+     |  list_published_libraries(self, workspace_id, environment_id, return_pandas=False)
+     |      Returns all published libraries, getting all the paginated results.
+     |      ### Parameters
+     |      ----
+     |      workspace_id: str uuid
+     |          The workspace id. You can take it from Fabric URL
+     |      environment_id: str uuid
+     |          The environment id. You can take it from Fabric URL
+     |      return_pandas: bool
+     |          If True, returns a pandas DataFrame. Default is False, returns a dictionary.
+     |      ### Returns
+     |      ----
+     |      Dict or pandas.DataFrame:
+     |          All paginated results, as a dictionary or a DataFrame when return_pandas is True.
+     |
+     |  list_published_libraries_preview(self, workspace_id, environment_id)
+     |      (Preview/beta API) Returns the published customLibraries and environmentYml. The beta schema has no continuation token.
+     |      ### Parameters
+     |      ----
+     |      workspace_id: str uuid
+     |          The workspace id. You can take it from Fabric URL
+     |      environment_id: str uuid
+     |          The environment id. You can take it from Fabric URL
+     |      ### Returns
+     |      ----
+     |      Dict:
+     |          A dictionary containing the operation result.
+     |
+     |  list_staging_libraries(self, workspace_id, environment_id, return_pandas=False)
+     |      Returns all staging libraries, getting all the paginated results.
+     |      ### Parameters
+     |      ----
+     |      workspace_id: str uuid
+     |          The workspace id. You can take it from Fabric URL
+     |      environment_id: str uuid
+     |          The environment id. You can take it from Fabric URL
+     |      return_pandas: bool
+     |          If True, returns a pandas DataFrame. Default is False, returns a dictionary.
+     |      ### Returns
+     |      ----
+     |      Dict or pandas.DataFrame:
+     |          All paginated results, as a dictionary or a DataFrame when return_pandas is True.
+     |
+     |  list_staging_libraries_preview(self, workspace_id, environment_id)
+     |      (Preview/beta API) Returns the staging customLibraries and environmentYml. The beta schema has no continuation token.
+     |      ### Parameters
+     |      ----
+     |      workspace_id: str uuid
+     |          The workspace id. You can take it from Fabric URL
+     |      environment_id: str uuid
+     |          The environment id. You can take it from Fabric URL
+     |      ### Returns
+     |      ----
+     |      Dict:
+     |          A dictionary containing the operation result.
+     |
+     |  publish_environment(self, workspace_id, environment_id)
+     |      Publish Environment.
+     |      ### Parameters
+     |      ----
+     |      workspace_id: str uuid
+     |          The workspace id. You can take it from Fabric URL
+     |      environment_id: str uuid
+     |          The environment id. You can take it from Fabric URL
+     |      ### Returns
+     |      ----
+     |      Dict for 200 OK, or a requests Response for 202 Accepted.
+     |
+     |  publish_environment_preview(self, workspace_id, environment_id)
+     |      (Preview/beta API) Publish Environment.
+     |      ### Parameters
+     |      ----
+     |      workspace_id: str uuid
+     |          The workspace id. You can take it from Fabric URL
+     |      environment_id: str uuid
+     |          The environment id. You can take it from Fabric URL
+     |      ### Returns
+     |      ----
+     |      Dict:
+     |          A dictionary containing the operation result.
+     |
+     |  remove_external_library(self, workspace_id, environment_id, name, version)
+     |      Remove External Library.
+     |      ### Parameters
+     |      ----
+     |      workspace_id: str uuid
+     |          The workspace id. You can take it from Fabric URL
+     |      environment_id: str uuid
+     |          The environment id. You can take it from Fabric URL
+     |      name: str
+     |          The external library name.
+     |      version: str
+     |          The external library version.
+     |      ### Returns
+     |      ----
+     |      Response object from requests library. See the documented success status codes.
+     |
+     |  run_on_demand_custom_live_pool(self, workspace_id, environment_id)
+     |      Run On Demand Custom Live Pool.
+     |      ### Parameters
+     |      ----
+     |      workspace_id: str uuid
+     |          The workspace id. You can take it from Fabric URL
+     |      environment_id: str uuid
+     |          The environment id. You can take it from Fabric URL
+     |      ### Returns
+     |      ----
+     |      Response object from requests library. 202 Accepted; Location identifies the job instance.
+     |
+     |  update_custom_live_pool_schedule(self, workspace_id, environment_id, schedule_id, configuration, enabled)
+     |      Update Custom Live Pool Schedule.
+     |      ### Parameters
+     |      ----
+     |      workspace_id: str uuid
+     |          The workspace id. You can take it from Fabric URL
+     |      environment_id: str uuid
+     |          The environment id. You can take it from Fabric URL
+     |      schedule_id: str uuid
+     |          The custom live pool schedule id.
+     |      configuration: dict
+     |          The schedule configuration. Supports Cron, Daily, Weekly and Monthly schedules.
+     |      enabled: bool
+     |          Whether the schedule is enabled.
+     |      ### Returns
+     |      ----
+     |      Response object from requests library. See the documented success status codes.
+     |
+     |  update_environment(self, workspace_id, environment_id, displayName=None, description=None)
+     |      Update Environment.
+     |      ### Parameters
+     |      ----
+     |      workspace_id: str uuid
+     |          The workspace id. You can take it from Fabric URL
+     |      environment_id: str uuid
+     |          The environment id. You can take it from Fabric URL
+     |      displayName: str
+     |          The environment display name.
+     |      description: str
+     |          The environment description. Maximum length is 256 characters.
+     |      ### Returns
+     |      ----
+     |      Response object from requests library. See the documented success status codes.
+     |
+     |  update_environment_definition(self, workspace_id, environment_id, parts, format=None, update_metadata=None)
+     |      Update Environment Definition.
+     |      ### Parameters
+     |      ----
+     |      workspace_id: str uuid
+     |          The workspace id. You can take it from Fabric URL
+     |      environment_id: str uuid
+     |          The environment id. You can take it from Fabric URL
+     |      parts: list
+     |          The environment definition parts. Use build_environment_parts to build them from local files.
+     |      format: str
+     |          The environment definition format. No named format is documented; omit to use the service default.
+     |      update_metadata: bool
+     |          If True and .platform is supplied, updates the item metadata from that part.
+     |      ### Returns
+     |      ----
+     |      Response object from requests library. See the documented success status codes.
+     |
+     |  update_spark_compute(self, workspace_id, environment_id, instance_pool=None, driver_cores=None, driver_memory=None, executor_cores=None, executor_memory=None, dynamic_executor_allocation=None, spark_properties=None, runtime_version=None, custom_live_pool_settings=None, custom_live_pool_support=None)
+     |      Updates staged Spark compute. Null Spark property values remove individual properties.
+     |      ### Parameters
+     |      ----
+     |      workspace_id: str uuid
+     |          The workspace id. You can take it from Fabric URL
+     |      environment_id: str uuid
+     |          The environment id. You can take it from Fabric URL
+     |      instance_pool: dict
+     |          The instance pool, specified by id or name and type. Starter Pool selects the default workspace pool.
+     |      driver_cores: int
+     |          Spark driver cores. Allowed values: 4, 8, 16, 32, 64.
+     |      driver_memory: str
+     |          Spark driver memory, such as 28g, 56g, 112g, 224g or 400g.
+     |      executor_cores: int
+     |          Spark executor cores. Allowed values: 4, 8, 16, 32, 64.
+     |      executor_memory: str
+     |          Spark executor memory, such as 28g, 56g, 112g, 224g or 400g.
+     |      dynamic_executor_allocation: dict
+     |          Dynamic executor allocation settings: enabled, minExecutors and maxExecutors.
+     |      spark_properties: list
+     |          Spark properties as key/value dictionaries. A null value removes the corresponding property.
+     |      runtime_version: str
+     |          The supported Fabric runtime version, for example 1.3.
+     |      custom_live_pool_settings: dict
+     |          Live pool maxClustersToHydrate, clusterIdleTimeout and customLivePoolLifespan. None omits the field.
+     |      custom_live_pool_support: str
+     |          Enabled or Disabled. Disabling retains the hydration settings.
+     |      ### Returns
+     |      ----
+     |      Response object from requests library. See the documented success status codes.
+     |
+     |  update_spark_compute_preview(self, workspace_id, environment_id, instance_pool=None, driver_cores=None, driver_memory=None, executor_cores=None, executor_memory=None, dynamic_executor_allocation=None, spark_properties=None, runtime_version=None)
+     |      (Preview/beta API) Update Spark Compute.
+     |      ### Parameters
+     |      ----
+     |      workspace_id: str uuid
+     |          The workspace id. You can take it from Fabric URL
+     |      environment_id: str uuid
+     |          The environment id. You can take it from Fabric URL
+     |      instance_pool: dict
+     |          The instance pool, specified by id or name and type. Starter Pool selects the default workspace pool.
+     |      driver_cores: int
+     |          Spark driver cores. Allowed values: 4, 8, 16, 32, 64.
+     |      driver_memory: str
+     |          Spark driver memory, such as 28g, 56g, 112g, 224g or 400g.
+     |      executor_cores: int
+     |          Spark executor cores. Allowed values: 4, 8, 16, 32, 64.
+     |      executor_memory: str
+     |          Spark executor memory, such as 28g, 56g, 112g, 224g or 400g.
+     |      dynamic_executor_allocation: dict
+     |          Dynamic executor allocation settings: enabled, minExecutors and maxExecutors.
+     |      spark_properties: dict
+     |          Spark properties as a dictionary. A null value removes the corresponding property.
+     |      runtime_version: str
+     |          The supported Fabric runtime version, for example 1.3.
+     |      ### Returns
+     |      ----
+     |      Response object from requests library. See the documented success status codes.
+     |
+     |  upload_custom_library(self, workspace_id, environment_id, library_name, file_path)
+     |      Uploads one custom library (.jar, .py, .whl or .tar.gz). Maximum request size is 100 MB.
+     |      ### Parameters
+     |      ----
+     |      workspace_id: str uuid
+     |          The workspace id. You can take it from Fabric URL
+     |      environment_id: str uuid
+     |          The environment id. You can take it from Fabric URL
+     |      library_name: str
+     |          The custom library name including its extension (.jar, .py, .whl or .tar.gz).
+     |      file_path: str
+     |          Path to the local file to upload. The file is opened in binary mode.
+     |      ### Returns
+     |      ----
+     |      Response object from requests library. See the documented success status codes.
+     |
+     |  upload_custom_library_preview(self, workspace_id, environment_id, file_path)
+     |      (Preview/beta API) Uploads one custom library or environment.yml using multipart/form-data. Maximum request size is 100 MB.
+     |      ### Parameters
+     |      ----
+     |      workspace_id: str uuid
+     |          The workspace id. You can take it from Fabric URL
+     |      environment_id: str uuid
+     |          The environment id. You can take it from Fabric URL
+     |      file_path: str
+     |          Path to the local file to upload. The file is opened in binary mode.
+     |      ### Returns
+     |      ----
+     |      Response object from requests library. See the documented success status codes.
+     |
+     |  ----------------------------------------------------------------------
+     |  Data descriptors defined here:
+     |
+     |  __dict__
+     |      dictionary for instance variables
+     |
+     |  __weakref__
+     |      list of weak references to the object
+
+FILE
+    c:\users\ignaciobarrau\documents\github\simplepbi\simplepbi\fabric\environments\__init__.py
+

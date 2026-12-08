@@ -100,6 +100,23 @@ Right now the library is consuming endpoints from:
 - <a href="https://github.com/ladataweb/SimplePBI/blob/main/Fabric_DataPipelines_details.txt" target="_blank">Fabric Data Pipelines</a>
 - <a href="https://github.com/ladataweb/SimplePBI/blob/main/Fabric_SemanticModels_details.txt" target="_blank">Fabric Semantic Models</a>
 - <a href="https://github.com/ladataweb/SimplePBI/blob/main/Fabric_Report_details.txt" target="_blank">Fabric Reports</a>
+- <a href="https://github.com/ladataweb/SimplePBI/blob/main/OrgApps_details.txt" target="_blank">OrgApps</a>
+- <a href="https://github.com/ladataweb/SimplePBI/blob/main/Fabric_Warehouses_details.txt" target="_blank">Fabric Warehouses</a>
+- <a href="https://github.com/ladataweb/SimplePBI/blob/main/Fabric_AppBackends_details.txt" target="_blank">Fabric App Backends</a>
+- <a href="https://github.com/ladataweb/SimplePBI/blob/main/Fabric_DataAgents_details.txt" target="_blank">Fabric Data Agents</a>
+- <a href="https://github.com/ladataweb/SimplePBI/blob/main/Fabric_Dataflows_details.txt" target="_blank">Fabric Dataflows</a>
+- <a href="https://github.com/ladataweb/SimplePBI/blob/main/Fabric_Environments_details.txt" target="_blank">Fabric Environments</a>
+- <a href="https://github.com/ladataweb/SimplePBI/blob/main/Fabric_Eventhouses_details.txt" target="_blank">Fabric Eventhouses</a>
+- <a href="https://github.com/ladataweb/SimplePBI/blob/main/Fabric_EventSchemaSets_details.txt" target="_blank">Fabric Event Schema Sets</a>
+- <a href="https://github.com/ladataweb/SimplePBI/blob/main/Fabric_Eventstreams_details.txt" target="_blank">Fabric Eventstreams</a>
+- <a href="https://github.com/ladataweb/SimplePBI/blob/main/Fabric_Lakehouses_details.txt" target="_blank">Fabric Lakehouses</a>
+- <a href="https://github.com/ladataweb/SimplePBI/blob/main/Fabric_Notebooks_details.txt" target="_blank">Fabric Notebooks</a>
+- <a href="https://github.com/ladataweb/SimplePBI/blob/main/Fabric_Ontologies_details.txt" target="_blank">Fabric Ontologies</a>
+- <a href="https://github.com/ladataweb/SimplePBI/blob/main/Fabric_Reflexes_details.txt" target="_blank">Fabric Reflexes</a>
+- <a href="https://github.com/ladataweb/SimplePBI/blob/main/Fabric_SQLEndpoints_details.txt" target="_blank">Fabric SQL Endpoints</a>
+- <a href="https://github.com/ladataweb/SimplePBI/blob/main/Fabric_UserDataFunctions_details.txt" target="_blank">Fabric User Data Functions</a>
+- <a href="https://github.com/ladataweb/SimplePBI/blob/main/Fabric_VariableLibraries_details.txt" target="_blank">Fabric Variable Libraries</a>
+- <a href="https://github.com/ladataweb/SimplePBI/blob/main/Fabric_WarehouseSnapshots_details.txt" target="_blank">Fabric Warehouse Snapshots</a>
 
 ## Complex requests
 If you want to get a deeper look on complex __Admin__ methods and unique methods. 
@@ -144,7 +161,7 @@ We are still developing the library. The following endpoints from admin are stil
 ### Fabric API
 - Admin (External data shares, labels and tenants)
 - Core (Capacities, deployment pipelines, external data shares, gateways, managed private endpoints)
-- All other categories except SemanticModels, Reports and DataPipelines
+- All other categories except SemanticModels, Reports, DataPipelines, Warehouses, AppBackends, DataAgents, Dataflows, Environments, Eventhouses, EventSchemaSets, Eventstreams, Lakehouses, Notebooks, Ontologies, Reflexes, SQLEndpoints, UserDataFunctions, VariableLibraries and WarehouseSnapshots
 ### Power Bi Rest API
 - Admin (Set and Remove LabelsAsAdmin)
 - Groups (Update group User)

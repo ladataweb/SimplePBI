@@ -1,0 +1,747 @@
+Python Library Documentation: package simplepbi.fabric.dataagents in simplepbi.fabric
+
+NAME
+    simplepbi.fabric.dataagents
+
+DESCRIPTION
+    .
+               @@@@@@@@@@
+           @@@@..........@@@@
+        @@@         .        @@@
+      @@.           .         . @@
+     @  .     _     .         .   @
+    @........| |...................@    *********************************************
+    @      . | |   _____  .        @
+    @      . | |  |  __ \ .        @    La Data Web
+    @      . | |__| |  | |.   ***  @
+    @........|____| |  | |...*   *.@    Copyright © 2025 Ignacio Barrau
+    @   .       . | |__| |. *     *@
+    @   .       . |_____/ . *     *@    *********************************************
+    @   .       .         . *     *@
+    @   .       .         . *******@
+    @@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+
+PACKAGE CONTENTS
+
+
+CLASSES
+    builtins.object
+        DataAgent
+
+    class DataAgent(builtins.object)
+     |  DataAgent(token)
+     |
+     |  Simple library to use the api and obtain dataagents item from it.
+     |
+     |  Methods defined here:
+     |
+     |  __init__(self, token)
+     |      Create a simplePBI object to request fabric dataagents item API
+     |      Args:
+     |          token: String
+     |              Bearer Token to use the Rest API
+     |
+     |  build_data_agent_parts(self, item_path, format='json')
+     |      Builds data agent definition parts from documented JSON files in a local folder.
+     |      ### Parameters
+     |      ----
+     |      item_path: str
+     |          Path to the local data agent definition folder.
+     |      format: str
+     |          The definition format, json (default).
+     |      ### Returns
+     |      ----
+     |      List: Definition parts with InlineBase64 payloads.
+     |
+     |  create_data_agent(self, workspace_id, displayName, description=None, definition=None, folder_id=None, sensitivity_label_settings=None)
+     |      Create Data Agent.
+     |      ### Parameters
+     |      ----
+     |      workspace_id: str uuid
+     |          The workspace id. You can take it from Fabric URL
+     |      displayName: str
+     |          The displayName.
+     |      description: str
+     |          The description.
+     |      definition: dict
+     |          The definition.
+     |      folder_id: str
+     |          The folder id.
+     |      sensitivity_label_settings: dict
+     |          The sensitivity label settings.
+     |      ### Returns
+     |      ----
+     |      Response object from requests library.
+     |
+     |  delete_data_agent(self, workspace_id, data_agent_id, hard_delete=None)
+     |      Delete Data Agent.
+     |      ### Parameters
+     |      ----
+     |      workspace_id: str uuid
+     |          The workspace id. You can take it from Fabric URL
+     |      data_agent_id: str uuid
+     |          The data agent id. You can take it from Fabric URL
+     |      hard_delete: bool
+     |          The hard delete.
+     |      ### Returns
+     |      ----
+     |      Response object from requests library.
+     |
+     |  download_attachments(self, workspace_id, data_agent_id, feedback_id, allow_download_without_sensitivity_label, language=None)
+     |      Download Attachments (beta). (Preview/beta API)
+     |      ### Parameters
+     |      ----
+     |      workspace_id: str uuid
+     |          The workspace id. You can take it from Fabric URL
+     |      data_agent_id: str uuid
+     |          The data agent id. You can take it from Fabric URL
+     |      feedback_id: str
+     |          The feedback id.
+     |      allow_download_without_sensitivity_label: bool
+     |          Acknowledge that sensitivity labels are not preserved; must be True.
+     |      language: str
+     |          The language.
+     |      ### Returns
+     |      ----
+     |      Bytes: The response content.
+     |
+     |  get_data_agent(self, workspace_id, data_agent_id)
+     |      Get Data Agent.
+     |      ### Parameters
+     |      ----
+     |      workspace_id: str uuid
+     |          The workspace id. You can take it from Fabric URL
+     |      data_agent_id: str uuid
+     |          The data agent id. You can take it from Fabric URL
+     |      ### Returns
+     |      ----
+     |      Dict: The JSON response.
+     |
+     |  get_data_agent_definition(self, workspace_id, data_agent_id, format=None)
+     |      Get Data Agent Definition.
+     |      ### Parameters
+     |      ----
+     |      workspace_id: str uuid
+     |          The workspace id. You can take it from Fabric URL
+     |      data_agent_id: str uuid
+     |          The data agent id. You can take it from Fabric URL
+     |      format: str
+     |          The format.
+     |      ### Returns
+     |      ----
+     |      Dict: The data agent definition.
+     |
+     |  get_feedback(self, workspace_id, data_agent_id, feedback_id)
+     |      Get Feedback (beta). (Preview/beta API)
+     |      ### Parameters
+     |      ----
+     |      workspace_id: str uuid
+     |          The workspace id. You can take it from Fabric URL
+     |      data_agent_id: str uuid
+     |          The data agent id. You can take it from Fabric URL
+     |      feedback_id: str
+     |          The feedback id.
+     |      ### Returns
+     |      ----
+     |      Dict: The JSON response.
+     |
+     |  list_data_agents(self, workspace_id, recursive=None, root_folder_id=None, return_pandas=False)
+     |      List Data Agents.
+     |      ### Parameters
+     |      ----
+     |      workspace_id: str uuid
+     |          The workspace id. You can take it from Fabric URL
+     |      recursive: bool
+     |          The recursive.
+     |      root_folder_id: str
+     |          The root folder id.
+     |      return_pandas: bool
+     |          If True, return a pandas DataFrame. Default is False.
+     |      ### Returns
+     |      ----
+     |      Dict: All pages, or a pandas DataFrame when requested.
+     |
+     |  publish_data_agent(self, workspace_id, data_agent_id, published_description=None)
+     |      Publish Data Agent.
+     |      ### Parameters
+     |      ----
+     |      workspace_id: str uuid
+     |          The workspace id. You can take it from Fabric URL
+     |      data_agent_id: str uuid
+     |          The data agent id. You can take it from Fabric URL
+     |      published_description: str
+     |          The published description.
+     |      ### Returns
+     |      ----
+     |      Dict: The JSON response.
+     |
+     |  published_download_datasource_topic(self, workspace_id, data_agent_id, datasource_id, file_name)
+     |      Download Datasource Topic.
+     |      ### Parameters
+     |      ----
+     |      workspace_id: str uuid
+     |          The workspace id. You can take it from Fabric URL
+     |      data_agent_id: str uuid
+     |          The data agent id. You can take it from Fabric URL
+     |      datasource_id: str uuid
+     |          The datasource id.
+     |      file_name: str
+     |          The topic markdown file name.
+     |      ### Returns
+     |      ----
+     |      Bytes: The response content.
+     |
+     |  published_get_datasource(self, workspace_id, data_agent_id, datasource_id)
+     |      Get Datasource.
+     |      ### Parameters
+     |      ----
+     |      workspace_id: str uuid
+     |          The workspace id. You can take it from Fabric URL
+     |      data_agent_id: str uuid
+     |          The data agent id. You can take it from Fabric URL
+     |      datasource_id: str uuid
+     |          The datasource id.
+     |      ### Returns
+     |      ----
+     |      Dict: The JSON response.
+     |
+     |  published_get_datasource_fewshot(self, workspace_id, data_agent_id, datasource_id, few_shot_id)
+     |      Get Datasource Fewshot.
+     |      ### Parameters
+     |      ----
+     |      workspace_id: str uuid
+     |          The workspace id. You can take it from Fabric URL
+     |      data_agent_id: str uuid
+     |          The data agent id. You can take it from Fabric URL
+     |      datasource_id: str uuid
+     |          The datasource id.
+     |      few_shot_id: str uuid
+     |          The fewshot id.
+     |      ### Returns
+     |      ----
+     |      Dict: The JSON response.
+     |
+     |  published_get_settings(self, workspace_id, data_agent_id)
+     |      Get Settings.
+     |      ### Parameters
+     |      ----
+     |      workspace_id: str uuid
+     |          The workspace id. You can take it from Fabric URL
+     |      data_agent_id: str uuid
+     |          The data agent id. You can take it from Fabric URL
+     |      ### Returns
+     |      ----
+     |      Dict: The JSON response.
+     |
+     |  published_list_datasource_elements(self, workspace_id, data_agent_id, datasource_id, root_id=None, return_pandas=False)
+     |      List Datasource Elements.
+     |      ### Parameters
+     |      ----
+     |      workspace_id: str uuid
+     |          The workspace id. You can take it from Fabric URL
+     |      data_agent_id: str uuid
+     |          The data agent id. You can take it from Fabric URL
+     |      datasource_id: str uuid
+     |          The datasource id.
+     |      root_id: str
+     |          The root id.
+     |      return_pandas: bool
+     |          If True, return a pandas DataFrame. Default is False.
+     |      ### Returns
+     |      ----
+     |      Dict: All pages, or a pandas DataFrame when requested.
+     |
+     |  published_list_datasource_fewshots(self, workspace_id, data_agent_id, datasource_id, return_pandas=False)
+     |      List Datasource Fewshots.
+     |      ### Parameters
+     |      ----
+     |      workspace_id: str uuid
+     |          The workspace id. You can take it from Fabric URL
+     |      data_agent_id: str uuid
+     |          The data agent id. You can take it from Fabric URL
+     |      datasource_id: str uuid
+     |          The datasource id.
+     |      return_pandas: bool
+     |          If True, return a pandas DataFrame. Default is False.
+     |      ### Returns
+     |      ----
+     |      Dict: All pages, or a pandas DataFrame when requested.
+     |
+     |  published_list_datasource_topics(self, workspace_id, data_agent_id, datasource_id, return_pandas=False)
+     |      List Datasource Topics.
+     |      ### Parameters
+     |      ----
+     |      workspace_id: str uuid
+     |          The workspace id. You can take it from Fabric URL
+     |      data_agent_id: str uuid
+     |          The data agent id. You can take it from Fabric URL
+     |      datasource_id: str uuid
+     |          The datasource id.
+     |      return_pandas: bool
+     |          If True, return a pandas DataFrame. Default is False.
+     |      ### Returns
+     |      ----
+     |      Dict: All pages, or a pandas DataFrame when requested.
+     |
+     |  published_list_datasources(self, workspace_id, data_agent_id, return_pandas=False)
+     |      List Datasources.
+     |      ### Parameters
+     |      ----
+     |      workspace_id: str uuid
+     |          The workspace id. You can take it from Fabric URL
+     |      data_agent_id: str uuid
+     |          The data agent id. You can take it from Fabric URL
+     |      return_pandas: bool
+     |          If True, return a pandas DataFrame. Default is False.
+     |      ### Returns
+     |      ----
+     |      Dict: All pages, or a pandas DataFrame when requested.
+     |
+     |  search_feedback(self, workspace_id, data_agent_id, page_size=None, continuation_token=None, end_submitted_date_time=None, filter=None, search=None, sort_by=None, sort_order=None, start_submitted_date_time=None, return_pandas=False)
+     |      Searches and paginates feedback; continuation requests omit the body and page size. (Preview/beta API)
+     |      ### Parameters
+     |      ----
+     |      workspace_id: str uuid
+     |          The workspace id. You can take it from Fabric URL
+     |      data_agent_id: str uuid
+     |          The data agent id. You can take it from Fabric URL
+     |      page_size: int
+     |          The page size.
+     |      continuation_token: str
+     |          The continuation token.
+     |      end_submitted_date_time: str
+     |          The end submitted date time.
+     |      filter: dict
+     |          The filter.
+     |      search: str
+     |          The search.
+     |      sort_by: str
+     |          The sort by.
+     |      sort_order: str
+     |          The sort order.
+     |      start_submitted_date_time: str
+     |          The start submitted date time.
+     |      return_pandas: bool
+     |          If True, return a pandas DataFrame. Default is False.
+     |      ### Returns
+     |      ----
+     |      Dict: All pages, or a pandas DataFrame when requested.
+     |
+     |  search_feedback_next(self, workspace_id, data_agent_id, continuation_token, return_pandas=False)
+     |      Retrieves feedback starting with the specified continuation token. (Preview/beta API)
+     |      ### Parameters
+     |      ----
+     |      workspace_id: str uuid
+     |          The workspace id. You can take it from Fabric URL
+     |      data_agent_id: str uuid
+     |          The data agent id. You can take it from Fabric URL
+     |      continuation_token: str
+     |          The continuation token.
+     |      return_pandas: bool
+     |          If True, return a pandas DataFrame. Default is False.
+     |      ### Returns
+     |      ----
+     |      Dict: All pages, or a pandas DataFrame when requested.
+     |
+     |  staging_create_datasource(self, workspace_id, data_agent_id, datasource_type, item_reference=None, lakehouse_reference=None)
+     |      Create Datasource.
+     |      ### Parameters
+     |      ----
+     |      workspace_id: str uuid
+     |          The workspace id. You can take it from Fabric URL
+     |      data_agent_id: str uuid
+     |          The data agent id. You can take it from Fabric URL
+     |      datasource_type: str
+     |          The datasource type.
+     |      item_reference: dict
+     |          The item reference.
+     |      lakehouse_reference: dict
+     |          The lakehouse reference.
+     |      ### Returns
+     |      ----
+     |      Response object from requests library.
+     |
+     |  staging_create_datasource_fewshot(self, workspace_id, data_agent_id, datasource_id, question, query=None)
+     |      Create Datasource Fewshot.
+     |      ### Parameters
+     |      ----
+     |      workspace_id: str uuid
+     |          The workspace id. You can take it from Fabric URL
+     |      data_agent_id: str uuid
+     |          The data agent id. You can take it from Fabric URL
+     |      datasource_id: str uuid
+     |          The datasource id.
+     |      question: str
+     |          The question.
+     |      query: str
+     |          The query.
+     |      ### Returns
+     |      ----
+     |      Response object from requests library.
+     |
+     |  staging_delete_all_datasource_fewshots(self, workspace_id, data_agent_id, datasource_id)
+     |      Delete All Datasource Fewshots.
+     |      ### Parameters
+     |      ----
+     |      workspace_id: str uuid
+     |          The workspace id. You can take it from Fabric URL
+     |      data_agent_id: str uuid
+     |          The data agent id. You can take it from Fabric URL
+     |      datasource_id: str uuid
+     |          The datasource id.
+     |      ### Returns
+     |      ----
+     |      Response object from requests library.
+     |
+     |  staging_delete_datasource(self, workspace_id, data_agent_id, datasource_id)
+     |      Delete Datasource.
+     |      ### Parameters
+     |      ----
+     |      workspace_id: str uuid
+     |          The workspace id. You can take it from Fabric URL
+     |      data_agent_id: str uuid
+     |          The data agent id. You can take it from Fabric URL
+     |      datasource_id: str uuid
+     |          The datasource id.
+     |      ### Returns
+     |      ----
+     |      Response object from requests library.
+     |
+     |  staging_delete_datasource_element(self, workspace_id, data_agent_id, datasource_id, element_id)
+     |      Delete Datasource Element.
+     |      ### Parameters
+     |      ----
+     |      workspace_id: str uuid
+     |          The workspace id. You can take it from Fabric URL
+     |      data_agent_id: str uuid
+     |          The data agent id. You can take it from Fabric URL
+     |      datasource_id: str uuid
+     |          The datasource id.
+     |      element_id: str
+     |          The schema element identifier.
+     |      ### Returns
+     |      ----
+     |      Response object from requests library.
+     |
+     |  staging_delete_datasource_fewshot(self, workspace_id, data_agent_id, datasource_id, few_shot_id)
+     |      Delete Datasource Fewshot.
+     |      ### Parameters
+     |      ----
+     |      workspace_id: str uuid
+     |          The workspace id. You can take it from Fabric URL
+     |      data_agent_id: str uuid
+     |          The data agent id. You can take it from Fabric URL
+     |      datasource_id: str uuid
+     |          The datasource id.
+     |      few_shot_id: str uuid
+     |          The fewshot id.
+     |      ### Returns
+     |      ----
+     |      Response object from requests library.
+     |
+     |  staging_delete_datasource_topic(self, workspace_id, data_agent_id, datasource_id, file_name, if_match=None)
+     |      Delete Datasource Topic.
+     |      ### Parameters
+     |      ----
+     |      workspace_id: str uuid
+     |          The workspace id. You can take it from Fabric URL
+     |      data_agent_id: str uuid
+     |          The data agent id. You can take it from Fabric URL
+     |      datasource_id: str uuid
+     |          The datasource id.
+     |      file_name: str
+     |          The topic markdown file name.
+     |      if_match: str
+     |          The quoted ETag required for a conditional update.
+     |      ### Returns
+     |      ----
+     |      Response object from requests library.
+     |
+     |  staging_download_datasource_topic(self, workspace_id, data_agent_id, datasource_id, file_name)
+     |      Download Datasource Topic.
+     |      ### Parameters
+     |      ----
+     |      workspace_id: str uuid
+     |          The workspace id. You can take it from Fabric URL
+     |      data_agent_id: str uuid
+     |          The data agent id. You can take it from Fabric URL
+     |      datasource_id: str uuid
+     |          The datasource id.
+     |      file_name: str
+     |          The topic markdown file name.
+     |      ### Returns
+     |      ----
+     |      Bytes: The response content.
+     |
+     |  staging_format_datasource_topic(self, workspace_id, data_agent_id, datasource_id, file_name)
+     |      Format Datasource Topic.
+     |      ### Parameters
+     |      ----
+     |      workspace_id: str uuid
+     |          The workspace id. You can take it from Fabric URL
+     |      data_agent_id: str uuid
+     |          The data agent id. You can take it from Fabric URL
+     |      datasource_id: str uuid
+     |          The datasource id.
+     |      file_name: str
+     |          The topic markdown file name.
+     |      ### Returns
+     |      ----
+     |      Bytes: The formatted markdown, or a response object when accepted.
+     |
+     |  staging_get_datasource(self, workspace_id, data_agent_id, datasource_id)
+     |      Get Datasource.
+     |      ### Parameters
+     |      ----
+     |      workspace_id: str uuid
+     |          The workspace id. You can take it from Fabric URL
+     |      data_agent_id: str uuid
+     |          The data agent id. You can take it from Fabric URL
+     |      datasource_id: str uuid
+     |          The datasource id.
+     |      ### Returns
+     |      ----
+     |      Dict: The JSON response.
+     |
+     |  staging_get_datasource_fewshot(self, workspace_id, data_agent_id, datasource_id, few_shot_id)
+     |      Get Datasource Fewshot.
+     |      ### Parameters
+     |      ----
+     |      workspace_id: str uuid
+     |          The workspace id. You can take it from Fabric URL
+     |      data_agent_id: str uuid
+     |          The data agent id. You can take it from Fabric URL
+     |      datasource_id: str uuid
+     |          The datasource id.
+     |      few_shot_id: str uuid
+     |          The fewshot id.
+     |      ### Returns
+     |      ----
+     |      Dict: The JSON response.
+     |
+     |  staging_get_settings(self, workspace_id, data_agent_id)
+     |      Get Settings.
+     |      ### Parameters
+     |      ----
+     |      workspace_id: str uuid
+     |          The workspace id. You can take it from Fabric URL
+     |      data_agent_id: str uuid
+     |          The data agent id. You can take it from Fabric URL
+     |      ### Returns
+     |      ----
+     |      Dict: The JSON response.
+     |
+     |  staging_list_datasource_elements(self, workspace_id, data_agent_id, datasource_id, root_id=None, return_pandas=False)
+     |      List Datasource Elements.
+     |      ### Parameters
+     |      ----
+     |      workspace_id: str uuid
+     |          The workspace id. You can take it from Fabric URL
+     |      data_agent_id: str uuid
+     |          The data agent id. You can take it from Fabric URL
+     |      datasource_id: str uuid
+     |          The datasource id.
+     |      root_id: str
+     |          The root id.
+     |      return_pandas: bool
+     |          If True, return a pandas DataFrame. Default is False.
+     |      ### Returns
+     |      ----
+     |      Dict: All pages, or a pandas DataFrame when requested.
+     |
+     |  staging_list_datasource_fewshots(self, workspace_id, data_agent_id, datasource_id, return_pandas=False)
+     |      List Datasource Fewshots.
+     |      ### Parameters
+     |      ----
+     |      workspace_id: str uuid
+     |          The workspace id. You can take it from Fabric URL
+     |      data_agent_id: str uuid
+     |          The data agent id. You can take it from Fabric URL
+     |      datasource_id: str uuid
+     |          The datasource id.
+     |      return_pandas: bool
+     |          If True, return a pandas DataFrame. Default is False.
+     |      ### Returns
+     |      ----
+     |      Dict: All pages, or a pandas DataFrame when requested.
+     |
+     |  staging_list_datasource_topics(self, workspace_id, data_agent_id, datasource_id, return_pandas=False)
+     |      List Datasource Topics.
+     |      ### Parameters
+     |      ----
+     |      workspace_id: str uuid
+     |          The workspace id. You can take it from Fabric URL
+     |      data_agent_id: str uuid
+     |          The data agent id. You can take it from Fabric URL
+     |      datasource_id: str uuid
+     |          The datasource id.
+     |      return_pandas: bool
+     |          If True, return a pandas DataFrame. Default is False.
+     |      ### Returns
+     |      ----
+     |      Dict: All pages, or a pandas DataFrame when requested.
+     |
+     |  staging_list_datasources(self, workspace_id, data_agent_id, return_pandas=False)
+     |      List Datasources.
+     |      ### Parameters
+     |      ----
+     |      workspace_id: str uuid
+     |          The workspace id. You can take it from Fabric URL
+     |      data_agent_id: str uuid
+     |          The data agent id. You can take it from Fabric URL
+     |      return_pandas: bool
+     |          If True, return a pandas DataFrame. Default is False.
+     |      ### Returns
+     |      ----
+     |      Dict: All pages, or a pandas DataFrame when requested.
+     |
+     |  staging_reset(self, workspace_id, data_agent_id)
+     |      Reset.
+     |      ### Parameters
+     |      ----
+     |      workspace_id: str uuid
+     |          The workspace id. You can take it from Fabric URL
+     |      data_agent_id: str uuid
+     |          The data agent id. You can take it from Fabric URL
+     |      ### Returns
+     |      ----
+     |      Response object from requests library.
+     |
+     |  staging_update_datasource(self, workspace_id, data_agent_id, datasource_id, description=None, instructions=None)
+     |      Update Datasource.
+     |      ### Parameters
+     |      ----
+     |      workspace_id: str uuid
+     |          The workspace id. You can take it from Fabric URL
+     |      data_agent_id: str uuid
+     |          The data agent id. You can take it from Fabric URL
+     |      datasource_id: str uuid
+     |          The datasource id.
+     |      description: str
+     |          The description.
+     |      instructions: str
+     |          The instructions.
+     |      ### Returns
+     |      ----
+     |      Response object from requests library.
+     |
+     |  staging_update_datasource_element(self, workspace_id, data_agent_id, datasource_id, element_id, description=None, is_selected=None)
+     |      Update Datasource Element.
+     |      ### Parameters
+     |      ----
+     |      workspace_id: str uuid
+     |          The workspace id. You can take it from Fabric URL
+     |      data_agent_id: str uuid
+     |          The data agent id. You can take it from Fabric URL
+     |      datasource_id: str uuid
+     |          The datasource id.
+     |      element_id: str
+     |          The schema element identifier.
+     |      description: str
+     |          The description.
+     |      is_selected: bool
+     |          The is selected.
+     |      ### Returns
+     |      ----
+     |      Response object from requests library.
+     |
+     |  staging_update_datasource_fewshot(self, workspace_id, data_agent_id, datasource_id, few_shot_id, query=None, question=None)
+     |      Update Datasource Fewshot.
+     |      ### Parameters
+     |      ----
+     |      workspace_id: str uuid
+     |          The workspace id. You can take it from Fabric URL
+     |      data_agent_id: str uuid
+     |          The data agent id. You can take it from Fabric URL
+     |      datasource_id: str uuid
+     |          The datasource id.
+     |      few_shot_id: str uuid
+     |          The fewshot id.
+     |      query: str
+     |          The query.
+     |      question: str
+     |          The question.
+     |      ### Returns
+     |      ----
+     |      Response object from requests library.
+     |
+     |  staging_update_settings(self, workspace_id, data_agent_id, ai_instructions=None)
+     |      Update Settings.
+     |      ### Parameters
+     |      ----
+     |      workspace_id: str uuid
+     |          The workspace id. You can take it from Fabric URL
+     |      data_agent_id: str uuid
+     |          The data agent id. You can take it from Fabric URL
+     |      ai_instructions: str
+     |          The ai instructions.
+     |      ### Returns
+     |      ----
+     |      Response object from requests library.
+     |
+     |  staging_upload_datasource_topic(self, workspace_id, data_agent_id, datasource_id, file_name, content, if_match=None)
+     |      Upload Datasource Topic.
+     |      ### Parameters
+     |      ----
+     |      workspace_id: str uuid
+     |          The workspace id. You can take it from Fabric URL
+     |      data_agent_id: str uuid
+     |          The data agent id. You can take it from Fabric URL
+     |      datasource_id: str uuid
+     |          The datasource id.
+     |      file_name: str
+     |          The topic markdown file name.
+     |      content: str
+     |          Raw markdown content to upload.
+     |      if_match: str
+     |          The quoted ETag required for a conditional update.
+     |      ### Returns
+     |      ----
+     |      Response object from requests library.
+     |
+     |  update_data_agent(self, workspace_id, data_agent_id, displayName=None, description=None)
+     |      Update Data Agent.
+     |      ### Parameters
+     |      ----
+     |      workspace_id: str uuid
+     |          The workspace id. You can take it from Fabric URL
+     |      data_agent_id: str uuid
+     |          The data agent id. You can take it from Fabric URL
+     |      displayName: str
+     |          The displayName.
+     |      description: str
+     |          The description.
+     |      ### Returns
+     |      ----
+     |      Response object from requests library.
+     |
+     |  update_data_agent_definition(self, workspace_id, data_agent_id, parts, format=None, update_metadata=None)
+     |      Update Data Agent Definition.
+     |      ### Parameters
+     |      ----
+     |      workspace_id: str uuid
+     |          The workspace id. You can take it from Fabric URL
+     |      data_agent_id: str uuid
+     |          The data agent id. You can take it from Fabric URL
+     |      parts: list
+     |          The parts.
+     |      update_metadata: bool
+     |          The update metadata.
+     |      format: str
+     |          The format.
+     |      ### Returns
+     |      ----
+     |      Response object from requests library.
+     |
+     |  ----------------------------------------------------------------------
+     |  Data descriptors defined here:
+     |
+     |  __dict__
+     |      dictionary for instance variables
+     |
+     |  __weakref__
+     |      list of weak references to the object
+
+FILE
+    c:\users\ignaciobarrau\documents\github\simplepbi\simplepbi\fabric\dataagents\__init__.py
+

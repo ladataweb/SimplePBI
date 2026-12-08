@@ -142,3 +142,18 @@ You can now build an automatic html document from a semantic model. Don't waste 
 The request has two possible types, by content or by table. The main difference is that by content will separate the document in three sections tables, Model Tables, Columns and Measures. All them together. 
 On the other hand, the doc by tables will show the query definition, columns and measure table by table instead of all them together.
 With just workspace id and dataset id you only need to decide if you want to downloda a file with doc_type as "file" or if you just want the html code as string text.
+
+## Build warehouse definition parts from local files before updating a warehouse:
+
+```python
+from simplepbi.fabric.warehouses import Warehouse
+
+warehouse = Warehouse(token)
+parts = warehouse.build_warehouse_parts(warehouse_folder)
+response = warehouse.update_warehouse_definition(workspace_id, warehouse_id, parts, format="sqlproj")
+```
+
+The helper selects SQL project files, SQL files and `.platform`, excluding Git,
+editor and build files. For a DACPAC definition, use `format="dacpac"` in both
+`build_warehouse_parts` and `update_warehouse_definition`. A 202 response means the update is still in progress;
+use its operation headers to track completion.

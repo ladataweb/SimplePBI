@@ -678,6 +678,15 @@ CLASSES
      |          token: String
      |              Bearer Token to use the Rest API
      |
+     |  build_item_parts_unstable(self, item_path)
+     |      Build the parts of semantic model for the specified item.
+     |      #### Parameters
+     |      ----
+     |      item_path: str
+     |          Theitem path until [name].ItemType folder like C:/Users/user/Desktop/[name].SemanticModel
+     |      ### Returns
+     |      ----
+     |      Dict with parts of the item
      |
      |  build_report_parts(self, semantic_model_workspace_id, item_path)
      |      Build the parts of report for the specified item.
@@ -782,6 +791,17 @@ CLASSES
      |      Dict:
      |          A dictionary containing all the items in the workspace.
      |
+     |  simple_deploy_item_unstable(self, workspace_id, item_path)
+     |      Deploys the item for the specified item.
+     |      #### Parameters
+     |      ----
+     |      workspace_id: str uuid
+     |          The workspace id. You can take it from Fabric URL
+     |      item_path: str
+     |          The item path until [name].ItemType folder like C:/Users/user/Desktop/[name].SemanticModel
+     |      ### Returns
+     |      ----
+     |      Response object from requests library. 202 OK
      |
      |  simple_deploy_report(self, report_workspace_id, semantic_model_workspace_id, item_path)
      |      Deploys the semantic model for the specified item.

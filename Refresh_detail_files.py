@@ -17,6 +17,23 @@ from simplepbi.fabric import adminfab
 from simplepbi.fabric import datapipelines
 from simplepbi.fabric import semanticmodels
 from simplepbi.fabric import report
+from simplepbi.fabric import orgapps
+from simplepbi.fabric import warehouses
+from simplepbi.fabric import appbackends
+from simplepbi.fabric import dataagents
+from simplepbi.fabric import dataflows as fabric_dataflows
+from simplepbi.fabric import environments
+from simplepbi.fabric import eventhouses
+from simplepbi.fabric import eventschemasets
+from simplepbi.fabric import eventstreams
+from simplepbi.fabric import lakehouses
+from simplepbi.fabric import notebooks
+from simplepbi.fabric import ontologies
+from simplepbi.fabric import reflexes
+from simplepbi.fabric import sqlendpoints
+from simplepbi.fabric import userdatafunctions
+from simplepbi.fabric import variablelibraries
+from simplepbi.fabric import warehousesnapshots
 from simplepbi import utils
 
 import pydoc
@@ -42,6 +59,8 @@ if __name__ == '__main__':
     rept = pydoc.render_doc(report, forceload=0, renderer=pydoc.plaintext)
     dpipes = pydoc.render_doc(datapipelines, forceload=0, renderer=pydoc.plaintext)
     utii = pydoc.render_doc(utils, forceload=0, renderer=pydoc.plaintext)
+    orgapp = pydoc.render_doc(orgapps, forceload=0, renderer=pydoc.plaintext)
+    wareh = pydoc.render_doc(warehouses, forceload=0, renderer=pydoc.plaintext)
 
     a=open(r'Admin_details.txt', 'w')
     a.write(ad)
@@ -114,6 +133,27 @@ if __name__ == '__main__':
     repor=open(r'Fabric_Report_details.txt', 'w')
     repor.write(rept)
     repor.close()
+
+    orga=open(r'Fabric_OrgApps_details.txt', 'w')
+    orga.write(orgapp)
+    orga.close()
+
+    ware=open(r'Fabric_Warehouses_details.txt', 'w')
+    ware.write(wareh)
+    ware.close()
+
+    fabric_items = {
+        'AppBackends': appbackends, 'DataAgents': dataagents, 'Dataflows': fabric_dataflows,
+        'Environments': environments, 'Eventhouses': eventhouses, 'EventSchemaSets': eventschemasets,
+        'Eventstreams': eventstreams, 'Lakehouses': lakehouses, 'Notebooks': notebooks,
+        'Ontologies': ontologies, 'Reflexes': reflexes, 'SQLEndpoints': sqlendpoints,
+        'UserDataFunctions': userdatafunctions, 'VariableLibraries': variablelibraries,
+        'WarehouseSnapshots': warehousesnapshots
+    }
+    for name, module in fabric_items.items():
+        item=open(r'Fabric_{}_details.txt'.format(name), 'w')
+        item.write(pydoc.render_doc(module, forceload=0, renderer=pydoc.plaintext))
+        item.close()
     
     dapipes=open(r'Fabric_DataPipelines_details.txt', 'w')
     dapipes.write(dpipes)

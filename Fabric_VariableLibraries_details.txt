@@ -1,0 +1,184 @@
+Python Library Documentation: package simplepbi.fabric.variablelibraries in simplepbi.fabric
+
+NAME
+    simplepbi.fabric.variablelibraries
+
+DESCRIPTION
+    .
+               @@@@@@@@@@
+           @@@@..........@@@@
+        @@@         .        @@@
+      @@.           .         . @@
+     @  .     _     .         .   @
+    @........| |...................@    *********************************************
+    @      . | |   _____  .        @
+    @      . | |  |  __ \ .        @    La Data Web
+    @      . | |__| |  | |.   ***  @
+    @........|____| |  | |...*   *.@    Copyright © 2025 Ignacio Barrau
+    @   .       . | |__| |. *     *@
+    @   .       . |_____/ . *     *@    *********************************************
+    @   .       .         . *     *@
+    @   .       .         . *******@
+    @@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+
+PACKAGE CONTENTS
+
+
+CLASSES
+    builtins.object
+        VariableLibrary
+
+    class VariableLibrary(builtins.object)
+     |  VariableLibrary(token)
+     |
+     |  Simple library to use the api and obtain variablelibraries item from it.
+     |
+     |  Methods defined here:
+     |
+     |  __init__(self, token)
+     |      Create a simplePBI object to request fabric variablelibraries item API
+     |      Args:
+     |          token: String
+     |              Bearer Token to use the Rest API
+     |
+     |  build_variable_library_parts(self, item_path, format='VariableLibraryV1')
+     |      Builds the variable library definition parts from the files in a local folder.
+     |      ### Parameters
+     |      ----
+     |      item_path: str
+     |          Path to the local variable library folder.
+     |      format: str
+     |          VariableLibraryV1 takes root variables.json, settings.json, .platform and valueSets/*.json.
+     |          Git, editor and build folders are skipped.
+     |      ### Returns
+     |      ----
+     |      List:
+     |          A list of parts with path, Base64 payload and payloadType to use in update_variable_library_definition.
+     |
+     |  create_variable_library(self, workspace_id, displayName, description=None, definition=None, folder_id=None, sensitivity_label_settings=None)
+     |      Creates a variable library in the specified workspace.
+     |      ### Parameters
+     |      ----
+     |      workspace_id: str uuid
+     |          The workspace id. You can take it from Fabric URL
+     |      displayName: str
+     |          The variable library display name.
+     |      description: str
+     |          The variable library description. Max length is 256 characters.
+     |      definition: dict
+     |          The variable library definition with format and parts. Use build_variable_library_parts to build the parts.
+     |      folder_id: str uuid
+     |          The destination folder id. If not specified, the variable library is created in the workspace root.
+     |      sensitivity_label_settings: dict
+     |          Sensitivity label settings of the item.
+     |      ### Returns
+     |      ----
+     |      Response object from requests library. 201 Created or 202 Accepted
+     |
+     |  delete_variable_library(self, workspace_id, variable_library_id, hard_delete=None)
+     |      Deletes the specified variable library from the specified workspace.
+     |      ### Parameters
+     |      ----
+     |      workspace_id: str uuid
+     |          The workspace id. You can take it from Fabric URL
+     |      variable_library_id: str uuid
+     |          The variable library id. You can take it from Fabric URL
+     |      hard_delete: bool
+     |          If True, the variable library is permanently deleted. If None, Fabric default behavior is used.
+     |      ### Returns
+     |      ----
+     |      Response object from requests library. 200 OK
+     |
+     |  get_variable_library(self, workspace_id, variable_library_id)
+     |      Returns properties of the specified variable library.
+     |      ### Parameters
+     |      ----
+     |      workspace_id: str uuid
+     |          The workspace id. You can take it from Fabric URL
+     |      variable_library_id: str uuid
+     |          The variable library id. You can take it from Fabric URL
+     |      ### Returns
+     |      ----
+     |      Dict:
+     |          A dictionary containing the variable library properties.
+     |
+     |  get_variable_library_definition(self, workspace_id, variable_library_id, format=None)
+     |      Returns the public definition of the specified variable library. Waits for the long running operation when needed.
+     |      ### Parameters
+     |      ----
+     |      workspace_id: str uuid
+     |          The workspace id. You can take it from Fabric URL
+     |      variable_library_id: str uuid
+     |          The variable library id. You can take it from Fabric URL
+     |      format: str
+     |          The definition format. Supported format: VariableLibraryV1; no default is documented.
+     |      ### Returns
+     |      ----
+     |      Dict:
+     |          A dictionary containing the variable library definition.
+     |
+     |  list_variable_libraries(self, workspace_id, recursive=None, root_folder_id=None, return_pandas=False)
+     |      Returns a list of variable libraries in the specified workspace getting all the paginated results.
+     |      ### Parameters
+     |      ----
+     |      workspace_id: str uuid
+     |          The workspace id. You can take it from Fabric URL
+     |      recursive: bool
+     |          Lists items in folders and nested folders when True. Fabric default is True.
+     |      root_folder_id: str uuid
+     |          Lists items in the root folder specified. Default is the workspace root.
+     |      return_pandas: bool
+     |          If True, returns a pandas DataFrame. Default is False, returns a dictionary.
+     |      ### Returns
+     |      ----
+     |      Dict:
+     |          A dictionary containing all the variable libraries in the workspace.
+     |
+     |  update_variable_library(self, workspace_id, variable_library_id, displayName=None, description=None, properties=None)
+     |      Updates the properties of the specified variable library.
+     |      ### Parameters
+     |      ----
+     |      workspace_id: str uuid
+     |          The workspace id. You can take it from Fabric URL
+     |      variable_library_id: str uuid
+     |          The variable library id. You can take it from Fabric URL
+     |      displayName: str
+     |          The variable library new display name.
+     |      description: str
+     |          The variable library new description. Max length is 256 characters.
+     |      properties: dict
+     |          The active value set settings, using activeValueSetName.
+     |      ### Returns
+     |      ----
+     |      Response object from requests library. 200 OK
+     |
+     |  update_variable_library_definition(self, workspace_id, variable_library_id, parts, format=None, update_metadata=None)
+     |      Overrides the definition of the specified variable library.
+     |      ### Parameters
+     |      ----
+     |      workspace_id: str uuid
+     |          The workspace id. You can take it from Fabric URL
+     |      variable_library_id: str uuid
+     |          The variable library id. You can take it from Fabric URL
+     |      parts: list
+     |          The variable library definition parts. Use build_variable_library_parts to build them from local files.
+     |      format: str
+     |          The definition format. Supported format: VariableLibraryV1; no default is documented.
+     |      update_metadata: bool
+     |          If True, the item metadata is updated with the .platform part.
+     |      ### Returns
+     |      ----
+     |      Response object from requests library. 200 OK or 202 Accepted
+     |
+     |  ----------------------------------------------------------------------
+     |  Data descriptors defined here:
+     |
+     |  __dict__
+     |      dictionary for instance variables
+     |
+     |  __weakref__
+     |      list of weak references to the object
+
+FILE
+    c:\users\ignaciobarrau\documents\github\simplepbi\simplepbi\fabric\variablelibraries\__init__.py
+

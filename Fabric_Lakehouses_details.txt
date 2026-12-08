@@ -1,0 +1,510 @@
+Python Library Documentation: package simplepbi.fabric.lakehouses in simplepbi.fabric
+
+NAME
+    simplepbi.fabric.lakehouses
+
+DESCRIPTION
+    .
+               @@@@@@@@@@
+           @@@@..........@@@@
+        @@@         .        @@@
+      @@.           .         . @@
+     @  .     _     .         .   @
+    @........| |...................@    *********************************************
+    @      . | |   _____  .        @
+    @      . | |  |  __ \ .        @    La Data Web
+    @      . | |__| |  | |.   ***  @
+    @........|____| |  | |...*   *.@    Copyright © 2025 Ignacio Barrau
+    @   .       . | |__| |. *     *@
+    @   .       . |_____/ . *     *@    *********************************************
+    @   .       .         . *     *@
+    @   .       .         . *******@
+    @@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+
+PACKAGE CONTENTS
+
+
+CLASSES
+    builtins.object
+        Lakehouse
+
+    class Lakehouse(builtins.object)
+     |  Lakehouse(token)
+     |
+     |  Simple library to use the api and obtain lakehouses item from it.
+     |
+     |  Methods defined here:
+     |
+     |  __init__(self, token)
+     |      Create a simplePBI object to request fabric lakehouses item API
+     |      Args:
+     |          token: String
+     |              Bearer Token to use the Rest API
+     |
+     |  build_lakehouse_parts(self, item_path, format='LakehouseDefinitionV1')
+     |      Builds the lakehouse definition parts from a local folder.
+     |      ### Parameters
+     |      ----
+     |      item_path: str
+     |          Path to the local lakehouse folder.
+     |      format: str
+     |          The definition format. Only LakehouseDefinitionV1 is supported (default).
+     |          Includes root lakehouse.metadata.json, shortcuts.metadata.json, data-access-roles.json,
+     |          alm.settings.json and .platform. Git, editor and build folders are skipped.
+     |      ### Returns
+     |      ----
+     |      List:
+     |          Parts with path, Base64 payload and payloadType for update_lakehouse_definition.
+     |
+     |  create_lakehouse(self, workspace_id, displayName, description=None, creation_payload=None, definition=None, folder_id=None, sensitivity_label_settings=None)
+     |      Creates a lakehouse in the specified workspace.
+     |      ### Parameters
+     |      ----
+     |      workspace_id: str uuid
+     |          The workspace id. You can take it from Fabric URL
+     |      displayName: str
+     |          The display name. It must follow the item naming rules.
+     |      description: str
+     |          The description. Lakehouse item descriptions have a maximum length of 256 characters.
+     |      creation_payload: dict
+     |          Creation settings. Set enableSchemas to True to create a schema enabled lakehouse.
+     |      definition: dict
+     |          The lakehouse definition with format and parts. Use build_lakehouse_parts to build its parts.
+     |      folder_id: str uuid
+     |          The destination folder id. If omitted, the lakehouse is created in the workspace root.
+     |      sensitivity_label_settings: dict
+     |          Sensitivity label settings, including labelId and sensitivityLabelApplyStrategy.
+     |      ### Returns
+     |      ----
+     |      Response object from requests library. 201 Created or 202 Accepted.
+     |
+     |  create_mlv_execution_definition(self, workspace_id, lakehouse_id, displayName, current_lakehouse_execution_context, description=None, extended_lineage_execution_context=None, settings=None)
+     |      Creates a materialized lake views execution definition.
+     |      ### Parameters
+     |      ----
+     |      workspace_id: str uuid
+     |          The workspace id. You can take it from Fabric URL
+     |      lakehouse_id: str uuid
+     |          The lakehouse id. You can take it from Fabric URL
+     |      displayName: str
+     |          The display name. It must follow the item naming rules.
+     |      current_lakehouse_execution_context: dict
+     |          The current lakehouse context with mode All or Selected and selectedMlvs when Selected.
+     |      description: str
+     |          The description. Lakehouse item descriptions have a maximum length of 256 characters.
+     |      extended_lineage_execution_context: dict
+     |          The extended lineage context with mode All or Selected and selectedLakehouses when Selected.
+     |      settings: dict
+     |          Execution settings with a Spark environment reference and refreshMode Optimal (default) or Full.
+     |      ### Returns
+     |      ----
+     |      Response object from requests library. 201 Created.
+     |
+     |  create_refresh_materialized_lake_views_schedule(self, workspace_id, lakehouse_id, configuration, enabled, execution_data=None)
+     |      Creates a refresh materialized lake views schedule.
+     |      ### Parameters
+     |      ----
+     |      workspace_id: str uuid
+     |          The workspace id. You can take it from Fabric URL
+     |      lakehouse_id: str uuid
+     |          The lakehouse id. You can take it from Fabric URL
+     |      configuration: dict
+     |          The Cron, Daily, Weekly or Monthly schedule configuration, including its time zone and start and end times.
+     |      enabled: bool
+     |          Whether the schedule is enabled.
+     |      execution_data: dict
+     |          Refresh settings containing the mlvExecutionDefinitionId.
+     |      ### Returns
+     |      ----
+     |      Response object from requests library. 201 Created.
+     |
+     |  delete_lakehouse(self, workspace_id, lakehouse_id, hard_delete=None)
+     |      Deletes the specified lakehouse.
+     |      ### Parameters
+     |      ----
+     |      workspace_id: str uuid
+     |          The workspace id. You can take it from Fabric URL
+     |      lakehouse_id: str uuid
+     |          The lakehouse id. You can take it from Fabric URL
+     |      hard_delete: bool
+     |          If True, permanently deletes the lakehouse. If omitted or False, uses supported soft deletion.
+     |      ### Returns
+     |      ----
+     |      Response object from requests library. 200 OK.
+     |
+     |  delete_mlv_execution_definition(self, workspace_id, lakehouse_id, mlv_execution_definition_id)
+     |      Deletes the specified materialized lake views execution definition.
+     |      ### Parameters
+     |      ----
+     |      workspace_id: str uuid
+     |          The workspace id. You can take it from Fabric URL
+     |      lakehouse_id: str uuid
+     |          The lakehouse id. You can take it from Fabric URL
+     |      mlv_execution_definition_id: str uuid
+     |          The materialized lake views execution definition id.
+     |      ### Returns
+     |      ----
+     |      Response object from requests library. 200 OK.
+     |
+     |  delete_refresh_materialized_lake_views_schedule(self, workspace_id, lakehouse_id, schedule_id)
+     |      Deletes a refresh materialized lake views schedule.
+     |      ### Parameters
+     |      ----
+     |      workspace_id: str uuid
+     |          The workspace id. You can take it from Fabric URL
+     |      lakehouse_id: str uuid
+     |          The lakehouse id. You can take it from Fabric URL
+     |      schedule_id: str uuid
+     |          The schedule id returned when creating the schedule.
+     |      ### Returns
+     |      ----
+     |      Response object from requests library. 200 OK.
+     |
+     |  get_lakehouse(self, workspace_id, lakehouse_id)
+     |      Returns properties of the specified lakehouse.
+     |      ### Parameters
+     |      ----
+     |      workspace_id: str uuid
+     |          The workspace id. You can take it from Fabric URL
+     |      lakehouse_id: str uuid
+     |          The lakehouse id. You can take it from Fabric URL
+     |      ### Returns
+     |      ----
+     |      Dict:
+     |          A dictionary containing the operation result.
+     |
+     |  get_lakehouse_definition(self, workspace_id, lakehouse_id, format=None)
+     |      Returns the public lakehouse definition, waiting for long running completion when needed.
+     |      ### Parameters
+     |      ----
+     |      workspace_id: str uuid
+     |          The workspace id. You can take it from Fabric URL
+     |      lakehouse_id: str uuid
+     |          The lakehouse id. You can take it from Fabric URL
+     |      format: str
+     |          The definition format. LakehouseDefinitionV1 is the default and only supported format.
+     |      ### Returns
+     |      ----
+     |      Dict:
+     |          The operation result, waiting for long running completion when needed.
+     |
+     |  get_livy_session(self, workspace_id, lakehouse_id, livy_id)
+     |      Returns properties of the specified Livy session.
+     |      ### Parameters
+     |      ----
+     |      workspace_id: str uuid
+     |          The workspace id. You can take it from Fabric URL
+     |      lakehouse_id: str uuid
+     |          The lakehouse id. You can take it from Fabric URL
+     |      livy_id: str
+     |          The Livy session identifier.
+     |      ### Returns
+     |      ----
+     |      Dict:
+     |          A dictionary containing the operation result.
+     |
+     |  get_mlv_execution_definition(self, workspace_id, lakehouse_id, mlv_execution_definition_id)
+     |      Gets the specified materialized lake views execution definition.
+     |      ### Parameters
+     |      ----
+     |      workspace_id: str uuid
+     |          The workspace id. You can take it from Fabric URL
+     |      lakehouse_id: str uuid
+     |          The lakehouse id. You can take it from Fabric URL
+     |      mlv_execution_definition_id: str uuid
+     |          The materialized lake views execution definition id.
+     |      ### Returns
+     |      ----
+     |      Dict:
+     |          A dictionary containing the operation result.
+     |
+     |  list_lakehouse_tables(self, workspace_id, lakehouse_id, max_results=None, return_pandas=False)
+     |      Lists all lakehouse tables (Preview/beta API), getting all paginated results.
+     |      ### Parameters
+     |      ----
+     |      workspace_id: str uuid
+     |          The workspace id. You can take it from Fabric URL
+     |      lakehouse_id: str uuid
+     |          The lakehouse id. You can take it from Fabric URL
+     |      max_results: int
+     |          The maximum number of results per page, from 1 to 100.
+     |      return_pandas: bool
+     |          If True, returns a pandas DataFrame. Default is False, returns a dictionary.
+     |      ### Returns
+     |      ----
+     |      Dict or pandas DataFrame:
+     |          All paginated results, as a dictionary or DataFrame.
+     |
+     |  list_lakehouses(self, workspace_id, recursive=None, root_folder_id=None, return_pandas=False)
+     |      Lists all lakehouses in the workspace, getting all paginated results.
+     |      ### Parameters
+     |      ----
+     |      workspace_id: str uuid
+     |          The workspace id. You can take it from Fabric URL
+     |      recursive: bool
+     |          If True, includes nested folders. Fabric defaults to True.
+     |      root_folder_id: str uuid
+     |          The root folder used to filter items. Defaults to the workspace root.
+     |      return_pandas: bool
+     |          If True, returns a pandas DataFrame. Default is False, returns a dictionary.
+     |      ### Returns
+     |      ----
+     |      Dict or pandas DataFrame:
+     |          All paginated results, as a dictionary or DataFrame.
+     |
+     |  list_livy_sessions(self, workspace_id, lakehouse_id, return_pandas=False)
+     |      Lists all Livy sessions, getting all paginated results.
+     |      ### Parameters
+     |      ----
+     |      workspace_id: str uuid
+     |          The workspace id. You can take it from Fabric URL
+     |      lakehouse_id: str uuid
+     |          The lakehouse id. You can take it from Fabric URL
+     |      return_pandas: bool
+     |          If True, returns a pandas DataFrame. Default is False, returns a dictionary.
+     |      ### Returns
+     |      ----
+     |      Dict or pandas DataFrame:
+     |          All paginated results, as a dictionary or DataFrame.
+     |
+     |  list_livy_sessions_preview(self, workspace_id, lakehouse_id, submitted_date_time=None, end_date_time=None, submitter_id=None, state=None, return_pandas=False)
+     |      Lists all filtered Livy sessions (Preview/beta API), getting all paginated results.
+     |      ### Parameters
+     |      ----
+     |      workspace_id: str uuid
+     |          The workspace id. You can take it from Fabric URL
+     |      lakehouse_id: str uuid
+     |          The lakehouse id. You can take it from Fabric URL
+     |      submitted_date_time: str
+     |          Filter by submission date and time in UTC, using YYYY-MM-DDTHH:mm:ssZ.
+     |      end_date_time: str
+     |          Filter by end date and time in UTC, using YYYY-MM-DDTHH:mm:ssZ.
+     |      submitter_id: str uuid
+     |          Filter by the id of the user who submitted the session.
+     |      state: str
+     |          Session state filter: NotStarted, InProgress, Cancelled, Failed, Succeeded or Unknown.
+     |      return_pandas: bool
+     |          If True, returns a pandas DataFrame. Default is False, returns a dictionary.
+     |      ### Returns
+     |      ----
+     |      Dict or pandas DataFrame:
+     |          All paginated results, as a dictionary or DataFrame.
+     |
+     |  list_mlv_execution_definitions(self, workspace_id, lakehouse_id, return_pandas=False)
+     |      Lists all materialized lake views execution definitions, getting all paginated results.
+     |      ### Parameters
+     |      ----
+     |      workspace_id: str uuid
+     |          The workspace id. You can take it from Fabric URL
+     |      lakehouse_id: str uuid
+     |          The lakehouse id. You can take it from Fabric URL
+     |      return_pandas: bool
+     |          If True, returns a pandas DataFrame. Default is False, returns a dictionary.
+     |      ### Returns
+     |      ----
+     |      Dict or pandas DataFrame:
+     |          All paginated results, as a dictionary or DataFrame.
+     |
+     |  list_semantic_views(self, workspace_id, lakehouse_id, max_results=None, return_pandas=False)
+     |      Lists all authored semantic views (Preview/beta API), getting all paginated results.
+     |      ### Parameters
+     |      ----
+     |      workspace_id: str uuid
+     |          The workspace id. You can take it from Fabric URL
+     |      lakehouse_id: str uuid
+     |          The lakehouse id. You can take it from Fabric URL
+     |      max_results: int
+     |          The maximum number of results per page, from 1 to 100.
+     |      return_pandas: bool
+     |          If True, returns a pandas DataFrame. Default is False, returns a dictionary.
+     |      ### Returns
+     |      ----
+     |      Dict or pandas DataFrame:
+     |          All paginated results, as a dictionary or DataFrame.
+     |
+     |  load_schema_table(self, workspace_id, lakehouse_id, schema_name, table_name, relative_path, path_type, file_extension=None, format_options=None, mode=None, recursive=None)
+     |      Starts a table load operation (Preview/beta API).
+     |      ### Parameters
+     |      ----
+     |      workspace_id: str uuid
+     |          The workspace id. You can take it from Fabric URL
+     |      lakehouse_id: str uuid
+     |          The lakehouse id. You can take it from Fabric URL
+     |      schema_name: str
+     |          The schema name in a schema enabled lakehouse, up to 128 alphanumeric or underscore characters.
+     |      table_name: str
+     |          The table name, up to 256 alphanumeric or underscore characters, not entirely numeric.
+     |      relative_path: str
+     |          The data file or folder path relative to the lakehouse root, beginning with Files.
+     |      path_type: str
+     |          The source path type: File or Folder.
+     |      file_extension: str
+     |          The data file extension, up to 16 alphanumeric, underscore or hyphen characters.
+     |      format_options: dict
+     |          File format options: format Csv with header and delimiter, or format Parquet.
+     |      mode: str
+     |          The load mode: Overwrite or Append.
+     |      recursive: bool
+     |          Whether to search data files recursively when loading from a folder.
+     |      ### Returns
+     |      ----
+     |      Response object from requests library. 202 Accepted; operation is in progress.
+     |
+     |  load_table(self, workspace_id, lakehouse_id, table_name, relative_path, path_type, file_extension=None, format_options=None, mode=None, recursive=None)
+     |      Starts a table load operation (Preview/beta API).
+     |      ### Parameters
+     |      ----
+     |      workspace_id: str uuid
+     |          The workspace id. You can take it from Fabric URL
+     |      lakehouse_id: str uuid
+     |          The lakehouse id. You can take it from Fabric URL
+     |      table_name: str
+     |          The table name, up to 256 alphanumeric or underscore characters, not entirely numeric.
+     |      relative_path: str
+     |          The data file or folder path relative to the lakehouse root, beginning with Files.
+     |      path_type: str
+     |          The source path type: File or Folder.
+     |      file_extension: str
+     |          The data file extension, up to 16 alphanumeric, underscore or hyphen characters.
+     |      format_options: dict
+     |          File format options: format Csv with header and delimiter, or format Parquet.
+     |      mode: str
+     |          The load mode: Overwrite or Append.
+     |      recursive: bool
+     |          Whether to search data files recursively when loading from a folder.
+     |      ### Returns
+     |      ----
+     |      Response object from requests library. 202 Accepted; operation is in progress.
+     |
+     |  publish_semantic_view(self, workspace_id, lakehouse_id, semantic_view_name)
+     |      Publishes an authored semantic view (Preview/beta API), waiting for long running completion when needed.
+     |      ### Parameters
+     |      ----
+     |      workspace_id: str uuid
+     |          The workspace id. You can take it from Fabric URL
+     |      lakehouse_id: str uuid
+     |          The lakehouse id. You can take it from Fabric URL
+     |      semantic_view_name: str
+     |          The name of the authored semantic view to publish.
+     |      ### Returns
+     |      ----
+     |      Dict:
+     |          The operation result, waiting for long running completion when needed.
+     |
+     |  run_on_demand_refresh_materialized_lake_views(self, workspace_id, lakehouse_id)
+     |      Runs an on-demand refresh materialized lake views job.
+     |      ### Parameters
+     |      ----
+     |      workspace_id: str uuid
+     |          The workspace id. You can take it from Fabric URL
+     |      lakehouse_id: str uuid
+     |          The lakehouse id. You can take it from Fabric URL
+     |      ### Returns
+     |      ----
+     |      Response object from requests library. 202 Accepted; Location identifies the job instance.
+     |
+     |  run_on_demand_table_maintenance(self, workspace_id, lakehouse_id, execution_data)
+     |      Runs on-demand table maintenance (Preview/beta API).
+     |      ### Parameters
+     |      ----
+     |      workspace_id: str uuid
+     |          The workspace id. You can take it from Fabric URL
+     |      lakehouse_id: str uuid
+     |          The lakehouse id. You can take it from Fabric URL
+     |      execution_data: dict
+     |          Table maintenance settings with tableName and optional schemaName, optimizeSettings,
+     |          vacuumSettings and purgeDeletionVectors.
+     |      ### Returns
+     |      ----
+     |      Response object from requests library. 202 Accepted; Location identifies the job instance.
+     |
+     |  update_lakehouse(self, workspace_id, lakehouse_id, displayName=None, description=None)
+     |      Updates the properties of the specified lakehouse.
+     |      ### Parameters
+     |      ----
+     |      workspace_id: str uuid
+     |          The workspace id. You can take it from Fabric URL
+     |      lakehouse_id: str uuid
+     |          The lakehouse id. You can take it from Fabric URL
+     |      displayName: str
+     |          The display name. It must follow the item naming rules.
+     |      description: str
+     |          The description. Lakehouse item descriptions have a maximum length of 256 characters.
+     |      ### Returns
+     |      ----
+     |      Response object from requests library. 200 OK.
+     |
+     |  update_lakehouse_definition(self, workspace_id, lakehouse_id, parts, format='LakehouseDefinitionV1', update_metadata=None)
+     |      Overrides the definition of the specified lakehouse.
+     |      ### Parameters
+     |      ----
+     |      workspace_id: str uuid
+     |          The workspace id. You can take it from Fabric URL
+     |      lakehouse_id: str uuid
+     |          The lakehouse id. You can take it from Fabric URL
+     |      parts: list
+     |          The lakehouse definition parts. Use build_lakehouse_parts to build them from local files.
+     |      format: str
+     |          The definition format. LakehouseDefinitionV1 is the default and only supported format.
+     |      update_metadata: bool
+     |          If True and .platform is supplied, updates the item metadata from that part.
+     |      ### Returns
+     |      ----
+     |      Response object from requests library. 200 OK or 202 Accepted.
+     |
+     |  update_mlv_execution_definition(self, workspace_id, lakehouse_id, mlv_execution_definition_id, displayName=None, description=None, current_lakehouse_execution_context=None, extended_lineage_execution_context=None, settings=None)
+     |      Updates the specified materialized lake views execution definition.
+     |      ### Parameters
+     |      ----
+     |      workspace_id: str uuid
+     |          The workspace id. You can take it from Fabric URL
+     |      lakehouse_id: str uuid
+     |          The lakehouse id. You can take it from Fabric URL
+     |      mlv_execution_definition_id: str uuid
+     |          The materialized lake views execution definition id.
+     |      displayName: str
+     |          The display name. It must follow the item naming rules.
+     |      description: str
+     |          The description. Lakehouse item descriptions have a maximum length of 256 characters.
+     |      current_lakehouse_execution_context: dict
+     |          The current lakehouse context with mode All or Selected and selectedMlvs when Selected.
+     |      extended_lineage_execution_context: dict
+     |          The extended lineage context with mode All or Selected and selectedLakehouses when Selected.
+     |      settings: dict
+     |          Execution settings with a Spark environment reference and refreshMode Optimal (default) or Full.
+     |      ### Returns
+     |      ----
+     |      Response object from requests library. 200 OK.
+     |
+     |  update_refresh_materialized_lake_views_schedule(self, workspace_id, lakehouse_id, schedule_id, configuration, enabled, execution_data=None)
+     |      Updates a refresh materialized lake views schedule.
+     |      ### Parameters
+     |      ----
+     |      workspace_id: str uuid
+     |          The workspace id. You can take it from Fabric URL
+     |      lakehouse_id: str uuid
+     |          The lakehouse id. You can take it from Fabric URL
+     |      schedule_id: str uuid
+     |          The schedule id returned when creating the schedule.
+     |      configuration: dict
+     |          The Cron, Daily, Weekly or Monthly schedule configuration, including its time zone and start and end times.
+     |      enabled: bool
+     |          Whether the schedule is enabled.
+     |      execution_data: dict
+     |          Refresh settings containing the mlvExecutionDefinitionId.
+     |      ### Returns
+     |      ----
+     |      Response object from requests library. 200 OK.
+     |
+     |  ----------------------------------------------------------------------
+     |  Data descriptors defined here:
+     |
+     |  __dict__
+     |      dictionary for instance variables
+     |
+     |  __weakref__
+     |      list of weak references to the object
+
+FILE
+    c:\users\ignaciobarrau\documents\github\simplepbi\simplepbi\fabric\lakehouses\__init__.py
+

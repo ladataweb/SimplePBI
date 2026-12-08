@@ -291,7 +291,8 @@ To create a PowerBI item, the user must have the appropritate license. For more 
         except requests.exceptions.RequestException as e:
             print("Request exception: ", e)
 
-    def build_item_parts_unstable(self, item_path):
+    '''
+    def build_item_parts_unstable_underdevelopment(self, item_path):
         """Build the parts of semantic model for the specified item.
         #### Parameters
         ----
@@ -336,7 +337,7 @@ To create a PowerBI item, the user must have the appropritate license. For more 
                     })
             return parts
         
-    def simple_deploy_item_unstable(self, workspace_id, item_path):
+    def simple_deploy_item_unstable_underdevelopment(self, workspace_id, item_path):
         """Deploys the item for the specified item.
         #### Parameters
         ----
@@ -374,6 +375,7 @@ To create a PowerBI item, the user must have the appropritate license. For more 
             print("HTTP Error: ", ex, "\nText: ", ex.response.text)
         except requests.exceptions.RequestException as e:
             print("Request exception: ", e)
+    '''
 
     def build_semantic_model_parts(self, item_path):
         """Build the parts of semantic model for the specified item.

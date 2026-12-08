@@ -1,0 +1,184 @@
+Python Library Documentation: package simplepbi.fabric.eventhouses in simplepbi.fabric
+
+NAME
+    simplepbi.fabric.eventhouses
+
+DESCRIPTION
+    .
+               @@@@@@@@@@
+           @@@@..........@@@@
+        @@@         .        @@@
+      @@.           .         . @@
+     @  .     _     .         .   @
+    @........| |...................@    *********************************************
+    @      . | |   _____  .        @
+    @      . | |  |  __ \ .        @    La Data Web
+    @      . | |__| |  | |.   ***  @
+    @........|____| |  | |...*   *.@    Copyright © 2025 Ignacio Barrau
+    @   .       . | |__| |. *     *@
+    @   .       . |_____/ . *     *@    *********************************************
+    @   .       .         . *     *@
+    @   .       .         . *******@
+    @@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+
+PACKAGE CONTENTS
+
+
+CLASSES
+    builtins.object
+        Eventhouse
+
+    class Eventhouse(builtins.object)
+     |  Eventhouse(token)
+     |
+     |  Simple library to use the api and obtain eventhouses item from it.
+     |
+     |  Methods defined here:
+     |
+     |  __init__(self, token)
+     |      Create a simplePBI object to request fabric eventhouses item API
+     |      Args:
+     |          token: String
+     |              Bearer Token to use the Rest API
+     |
+     |  build_eventhouse_parts(self, item_path, format='JSON')
+     |      Builds the eventhouse definition parts from the files in a local folder.
+     |      ### Parameters
+     |      ----
+     |      item_path: str
+     |          Path to the local eventhouse folder.
+     |      format: str
+     |          JSON takes the root EventhouseProperties.json and .platform files.
+     |          Git, editor and build folders are skipped.
+     |      ### Returns
+     |      ----
+     |      List:
+     |          A list of parts with path, Base64 payload and payloadType to use in update_eventhouse_definition.
+     |
+     |  create_eventhouse(self, workspace_id, displayName, description=None, creation_payload=None, definition=None, folder_id=None, sensitivity_label_settings=None)
+     |      Creates a eventhouse in the specified workspace.
+     |      ### Parameters
+     |      ----
+     |      workspace_id: str uuid
+     |          The workspace id. You can take it from Fabric URL
+     |      displayName: str
+     |          The eventhouse display name.
+     |      description: str
+     |          The eventhouse description. Max length is 256 characters.
+     |      creation_payload: dict
+     |          Creation settings such as minimumConsumptionUnits. Cannot be used with definition.
+     |      definition: dict
+     |          The eventhouse definition with format and parts. Use build_eventhouse_parts to build the parts.
+     |      folder_id: str uuid
+     |          The destination folder id. If not specified, the eventhouse is created in the workspace root.
+     |      sensitivity_label_settings: dict
+     |          Sensitivity label settings of the item.
+     |      ### Returns
+     |      ----
+     |      Response object from requests library. 201 Created or 202 Accepted
+     |
+     |  delete_eventhouse(self, workspace_id, eventhouse_id, hard_delete=None)
+     |      Deletes the specified eventhouse from the specified workspace.
+     |      ### Parameters
+     |      ----
+     |      workspace_id: str uuid
+     |          The workspace id. You can take it from Fabric URL
+     |      eventhouse_id: str uuid
+     |          The eventhouse id. You can take it from Fabric URL
+     |      hard_delete: bool
+     |          If True, the eventhouse is permanently deleted. If None, Fabric default behavior is used.
+     |      ### Returns
+     |      ----
+     |      Response object from requests library. 200 OK
+     |
+     |  get_eventhouse(self, workspace_id, eventhouse_id)
+     |      Returns properties of the specified eventhouse.
+     |      ### Parameters
+     |      ----
+     |      workspace_id: str uuid
+     |          The workspace id. You can take it from Fabric URL
+     |      eventhouse_id: str uuid
+     |          The eventhouse id. You can take it from Fabric URL
+     |      ### Returns
+     |      ----
+     |      Dict:
+     |          A dictionary containing the eventhouse properties.
+     |
+     |  get_eventhouse_definition(self, workspace_id, eventhouse_id, format=None)
+     |      Returns the public definition of the specified eventhouse. Waits for the long running operation when needed.
+     |      ### Parameters
+     |      ----
+     |      workspace_id: str uuid
+     |          The workspace id. You can take it from Fabric URL
+     |      eventhouse_id: str uuid
+     |          The eventhouse id. You can take it from Fabric URL
+     |      format: str
+     |          The definition format. Supported format: JSON.
+     |      ### Returns
+     |      ----
+     |      Dict:
+     |          A dictionary containing the eventhouse definition.
+     |
+     |  list_eventhouses(self, workspace_id, recursive=None, root_folder_id=None, return_pandas=False)
+     |      Returns a list of eventhouses in the specified workspace getting all the paginated results.
+     |      ### Parameters
+     |      ----
+     |      workspace_id: str uuid
+     |          The workspace id. You can take it from Fabric URL
+     |      recursive: bool
+     |          Lists items in folders and nested folders when True. Fabric default is True.
+     |      root_folder_id: str uuid
+     |          Lists items in the root folder specified. Default is the workspace root.
+     |      return_pandas: bool
+     |          If True, returns a pandas DataFrame. Default is False, returns a dictionary.
+     |      ### Returns
+     |      ----
+     |      Dict:
+     |          A dictionary containing all the eventhouses in the workspace.
+     |
+     |  update_eventhouse(self, workspace_id, eventhouse_id, displayName=None, description=None)
+     |      Updates the properties of the specified eventhouse.
+     |      ### Parameters
+     |      ----
+     |      workspace_id: str uuid
+     |          The workspace id. You can take it from Fabric URL
+     |      eventhouse_id: str uuid
+     |          The eventhouse id. You can take it from Fabric URL
+     |      displayName: str
+     |          The eventhouse new display name.
+     |      description: str
+     |          The eventhouse new description. Max length is 256 characters.
+     |      ### Returns
+     |      ----
+     |      Response object from requests library. 200 OK
+     |
+     |  update_eventhouse_definition(self, workspace_id, eventhouse_id, parts, format=None, update_metadata=None)
+     |      Overrides the definition of the specified eventhouse.
+     |      ### Parameters
+     |      ----
+     |      workspace_id: str uuid
+     |          The workspace id. You can take it from Fabric URL
+     |      eventhouse_id: str uuid
+     |          The eventhouse id. You can take it from Fabric URL
+     |      parts: list
+     |          The eventhouse definition parts. Use build_eventhouse_parts to build them from local files.
+     |      format: str
+     |          The definition format. Supported format: JSON.
+     |      update_metadata: bool
+     |          If True, the item metadata is updated with the .platform part.
+     |      ### Returns
+     |      ----
+     |      Response object from requests library. 200 OK or 202 Accepted
+     |
+     |  ----------------------------------------------------------------------
+     |  Data descriptors defined here:
+     |
+     |  __dict__
+     |      dictionary for instance variables
+     |
+     |  __weakref__
+     |      list of weak references to the object
+
+FILE
+    c:\users\ignaciobarrau\documents\github\simplepbi\simplepbi\fabric\eventhouses\__init__.py
+

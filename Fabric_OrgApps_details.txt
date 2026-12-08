@@ -1,0 +1,227 @@
+Python Library Documentation: package simplepbi.fabric.orgapps in simplepbi.fabric
+
+NAME
+    simplepbi.fabric.orgapps
+
+DESCRIPTION
+    .
+               @@@@@@@@@@
+           @@@@..........@@@@
+        @@@         .        @@@
+      @@.           .         . @@
+     @  .     _     .         .   @
+    @........| |...................@    *********************************************
+    @      . | |   _____  .        @
+    @      . | |  |  __ \ .        @    La Data Web
+    @      . | |__| |  | |.   ***  @
+    @........|____| |  | |...*   *.@    Copyright © 2025 Ignacio Barrau
+    @   .       . | |__| |. *     *@
+    @   .       . |_____/ . *     *@    *********************************************
+    @   .       .         . *     *@
+    @   .       .         . *******@
+    @@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+
+PACKAGE CONTENTS
+
+
+CLASSES
+    builtins.object
+        OrgApp
+
+    class OrgApp(builtins.object)
+     |  OrgApp(token)
+     |
+     |  Simple library to use the api and obtain organizational apps from it.
+     |
+     |  Methods defined here:
+     |
+     |  __init__(self, token)
+     |      Create a simplePBI object to request fabric orgApps item API
+     |      Args:
+     |          token: String
+     |              Bearer Token to use the Rest API
+     |
+     |  create_orgApp(self, workspace_id, displayName, description=None)
+     |      Creates a orgApp in the specified workspace.
+     |      ### Parameters
+     |      ----
+     |      workspace_id: str uuid
+     |          The workspace id. You can take it from PBI Service URL
+     |      displayName: str
+     |          The orgApp display name. The display name must follow naming rules according to item type.
+     |      description: str
+     |          The orgApp description. Max length is 256 characters.
+     |      ### Returns
+     |      ----
+     |      Response object from requests library. 201 or 202 OK
+     |
+     |  create_orgAppAudiences(self, workspace_id, displayName, description=None)
+     |      Creates a orgAppAudiences in the specified workspace.
+     |      ### Parameters
+     |      ----
+     |      workspace_id: str uuid
+     |          The workspace id. You can take it from PBI Service URL
+     |      displayName: str
+     |          The orgAppAudiences display name. The display name must follow naming rules according to item type.
+     |      description: str
+     |          The orgAppAudiences description. Max length is 256 characters.
+     |      ### Returns
+     |      ----
+     |      Response object from requests library. 201 or 202 OK
+     |
+     |  delete_orgApp(self, workspace_id, orgApp_id)
+     |      Deletes the specified orgApp from the specified workspace.
+     |      ### Parameters
+     |      ----
+     |      workspace_id: str uuid
+     |          The workspace id. You can take it from PBI Service URL
+     |      orgApp_id: str uuid
+     |          The orgApp id. You can take it from PBI Service URL
+     |      ### Returns
+     |      ----
+     |      Response object from requests library. 200 OK
+     |
+     |  delete_orgAppAudiences(self, workspace_id, orgAppAudiences_id)
+     |      Deletes the specified orgAppAudiences from the specified workspace.
+     |      ### Parameters
+     |      ----
+     |      workspace_id: str uuid
+     |          The workspace id. You can take it from PBI Service URL
+     |      orgAppAudiences_id: str uuid
+     |          The orgAppAudiences id. You can take it from PBI Service URL
+     |      ### Returns
+     |      ----
+     |      Response object from requests library. 200 OK
+     |
+     |  get_orgApp(self, workspace_id, orgApp_id)
+     |      Returns properties of the specified orgApp.
+     |      ### Parameters
+     |      ----
+     |      workspace_id: str uuid
+     |          The workspace id. You can take it from PBI Service URL
+     |      orgApp_id: str uuid
+     |          The orgApp id. You can take it from PBI Service URL
+     |      ### Returns
+     |      ----
+     |      Dict:
+     |          A dictionary containing a orgApp in the workspace.
+     |
+     |  get_orgAppAudiences(self, workspace_id, orgAppAudiences_id)
+     |      Returns properties of the specified orgAppAudiences.
+     |      ### Parameters
+     |      ----
+     |      workspace_id: str uuid
+     |          The workspace id. You can take it from PBI Service URL
+     |      orgAppAudiences_id: str uuid
+     |          The orgAppAudiences id. You can take it from PBI Service URL
+     |      ### Returns
+     |      ----
+     |      Dict:
+     |          A dictionary containing a orgAppAudiences in the workspace.
+     |
+     |  get_orgAppAudiences_definition(self, workspace_id, orgAppAudiences_id)
+     |      Returns the definition of the specified orgAppAudiences.
+     |      ### Parameters
+     |      ----
+     |      workspace_id: str uuid
+     |          The workspace id. You can take it from PBI Service URL
+     |      orgAppAudiences_id: str uuid
+     |          The orgAppAudiences id. You can take it from PBI Service URL
+     |      ### Returns
+     |      ----
+     |      Dict:
+     |          A dictionary containing the definition of the orgAppAudiences.
+     |
+     |  get_orgApp_definition(self, workspace_id, orgApp_id)
+     |      Returns the definition of the specified orgApp.
+     |      ### Parameters
+     |      ----
+     |      workspace_id: str uuid
+     |          The workspace id. You can take it from PBI Service URL
+     |      orgApp_id: str uuid
+     |          The orgApp id. You can take it from PBI Service URL
+     |      ### Returns
+     |      ----
+     |      Dict:
+     |          A dictionary containing the definition of the orgApp.
+     |
+     |  list_orgAppAudiencess(self, workspace_id)
+     |      Returns a list of orgAppAudiencess in the specified workspace.
+     |      ### Parameters
+     |      ----
+     |      workspace_id: str uuid
+     |          The workspace id. You can take it from PBI Service URL
+     |      ### Returns
+     |      ----
+     |      Dict:
+     |          A dictionary containing all the orgAppAudiencess in the workspace.
+     |
+     |  list_orgApps(self, workspace_id)
+     |      Returns a list of orgApps in the specified workspace.
+     |      ### Parameters
+     |      ----
+     |      workspace_id: str uuid
+     |          The workspace id. You can take it from PBI Service URL
+     |      ### Returns
+     |      ----
+     |      Dict:
+     |          A dictionary containing all the orgApps in the workspace.
+     |
+     |  save_orgApp_definition_local(self, workspace_id, orgApp_id, path)
+     |      Saves the semantic_model files consistency to the local filesystem. Specify if pbir should read live connection or import
+     |      ### Parameters
+     |      ----
+     |      workspace_id: str uuid
+     |          The workspace id. You can take it from PBI Service URL
+     |      orgApp_id: str uuid
+     |          The orgApp id. You can take it from PBI Service URL
+     |      path: str
+     |          The local filesystem path where the semantic model files will be saved. Like C:/Users/user/Repository/Workspace
+     |      ### Returns
+     |      ----
+     |          A print with the stored files in the local filesystem path.
+     |
+     |  update_orgApp(self, workspace_id, orgApp_id, displayName=None, description=None)
+     |      Updates the specified orgApp in the specified workspace.
+     |      ### Parameters
+     |      ----
+     |      workspace_id: str uuid
+     |          The workspace id. You can take it from PBI Service URL
+     |      orgApp_id: str uuid
+     |          The orgApp id. You can take it from PBI Service URL
+     |      displayName: str
+     |          The orgApp display name. The display name must follow naming rules according to item type.
+     |      description: str
+     |          The orgApp description. Max length is 256 characters.
+     |      ### Returns
+     |      ----
+     |      Response object from requests library. 200 OK
+     |
+     |  update_orgAppAudiences(self, workspace_id, orgAppAudiences_id, displayName=None, description=None)
+     |      Updates the specified orgAppAudiences in the specified workspace.
+     |      ### Parameters
+     |      ----
+     |      workspace_id: str uuid
+     |          The workspace id. You can take it from PBI Service URL
+     |      orgAppAudiences_id: str uuid
+     |          The orgAppAudiences id. You can take it from PBI Service URL
+     |      displayName: str
+     |          The orgAppAudiences display name. The display name must follow naming rules according to item type.
+     |      description: str
+     |          The orgAppAudiences description. Max length is 256 characters.
+     |      ### Returns
+     |      ----
+     |      Response object from requests library. 200 OK
+     |
+     |  ----------------------------------------------------------------------
+     |  Data descriptors defined here:
+     |
+     |  __dict__
+     |      dictionary for instance variables
+     |
+     |  __weakref__
+     |      list of weak references to the object
+
+FILE
+    c:\users\ignaciobarrau\documents\github\simplepbi\simplepbi\fabric\orgapps\__init__.py
+

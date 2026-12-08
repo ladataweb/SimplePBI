@@ -1,0 +1,180 @@
+Python Library Documentation: package simplepbi.fabric.userdatafunctions in simplepbi.fabric
+
+NAME
+    simplepbi.fabric.userdatafunctions
+
+DESCRIPTION
+    .
+               @@@@@@@@@@
+           @@@@..........@@@@
+        @@@         .        @@@
+      @@.           .         . @@
+     @  .     _     .         .   @
+    @........| |...................@    *********************************************
+    @      . | |   _____  .        @
+    @      . | |  |  __ \ .        @    La Data Web
+    @      . | |__| |  | |.   ***  @
+    @........|____| |  | |...*   *.@    Copyright © 2025 Ignacio Barrau
+    @   .       . | |__| |. *     *@
+    @   .       . |_____/ . *     *@    *********************************************
+    @   .       .         . *     *@
+    @   .       .         . *******@
+    @@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+
+PACKAGE CONTENTS
+
+
+CLASSES
+    builtins.object
+        UserDataFunction
+
+    class UserDataFunction(builtins.object)
+     |  UserDataFunction(token)
+     |
+     |  Simple library to use the api and obtain userdatafunctions item from it.
+     |
+     |  Methods defined here:
+     |
+     |  __init__(self, token)
+     |      Create a simplePBI object to request fabric userdatafunctions item API
+     |      Args:
+     |          token: String
+     |              Bearer Token to use the Rest API
+     |
+     |  build_user_data_function_parts(self, item_path, format=None)
+     |      Builds the user data function definition parts from the files in a local folder.
+     |      ### Parameters
+     |      ----
+     |      item_path: str
+     |          Path to the local user data function folder.
+     |      format: str
+     |          None or UserDataFunctionV1. Takes definition.json, function_app.py, resources/functions.json, privateLibraries/*.whl and root .platform.
+     |          Git, editor and build folders are skipped.
+     |      ### Returns
+     |      ----
+     |      List:
+     |          A list of parts with path, Base64 payload and payloadType to use in update_user_data_function_definition.
+     |
+     |  create_user_data_function(self, workspace_id, displayName, description=None, definition=None, sensitivity_label_settings=None)
+     |      Creates a user data function in the specified workspace.
+     |      ### Parameters
+     |      ----
+     |      workspace_id: str uuid
+     |          The workspace id. You can take it from Fabric URL
+     |      displayName: str
+     |          The user data function display name.
+     |      description: str
+     |          The user data function description. Max length is 256 characters.
+     |      definition: dict
+     |          The user data function definition with format and parts. Use build_user_data_function_parts to build the parts.
+     |      sensitivity_label_settings: dict
+     |          Sensitivity label settings of the item.
+     |      ### Returns
+     |      ----
+     |      Response object from requests library. 201 Created or 202 Accepted
+     |
+     |  delete_user_data_function(self, workspace_id, user_data_function_id, hard_delete=None)
+     |      Deletes the specified user data function from the specified workspace.
+     |      ### Parameters
+     |      ----
+     |      workspace_id: str uuid
+     |          The workspace id. You can take it from Fabric URL
+     |      user_data_function_id: str uuid
+     |          The user data function id. You can take it from Fabric URL
+     |      hard_delete: bool
+     |          If True, the user data function is permanently deleted. If None, Fabric default behavior is used.
+     |      ### Returns
+     |      ----
+     |      Response object from requests library. 200 OK
+     |
+     |  get_user_data_function(self, workspace_id, user_data_function_id)
+     |      Returns properties of the specified user data function.
+     |      ### Parameters
+     |      ----
+     |      workspace_id: str uuid
+     |          The workspace id. You can take it from Fabric URL
+     |      user_data_function_id: str uuid
+     |          The user data function id. You can take it from Fabric URL
+     |      ### Returns
+     |      ----
+     |      Dict:
+     |          A dictionary containing the user data function properties.
+     |
+     |  get_user_data_function_definition(self, workspace_id, user_data_function_id, format=None)
+     |      Returns the public definition of the specified user data function. Waits for the long running operation when needed.
+     |      ### Parameters
+     |      ----
+     |      workspace_id: str uuid
+     |          The workspace id. You can take it from Fabric URL
+     |      user_data_function_id: str uuid
+     |          The user data function id. You can take it from Fabric URL
+     |      format: str
+     |          The definition format. API create examples use UserDataFunctionV1; no default is documented.
+     |      ### Returns
+     |      ----
+     |      Dict:
+     |          A dictionary containing the user data function definition.
+     |
+     |  list_user_data_functions(self, workspace_id, recursive=None, root_folder_id=None, return_pandas=False)
+     |      Returns a list of user data functions in the specified workspace getting all the paginated results.
+     |      ### Parameters
+     |      ----
+     |      workspace_id: str uuid
+     |          The workspace id. You can take it from Fabric URL
+     |      recursive: bool
+     |          Lists items in folders and nested folders when True. Fabric default is True.
+     |      root_folder_id: str uuid
+     |          Lists items in the root folder specified. Default is the workspace root.
+     |      return_pandas: bool
+     |          If True, returns a pandas DataFrame. Default is False, returns a dictionary.
+     |      ### Returns
+     |      ----
+     |      Dict:
+     |          A dictionary containing all the user data functions in the workspace.
+     |
+     |  update_user_data_function(self, workspace_id, user_data_function_id, displayName=None, description=None)
+     |      Updates the properties of the specified user data function.
+     |      ### Parameters
+     |      ----
+     |      workspace_id: str uuid
+     |          The workspace id. You can take it from Fabric URL
+     |      user_data_function_id: str uuid
+     |          The user data function id. You can take it from Fabric URL
+     |      displayName: str
+     |          The user data function new display name.
+     |      description: str
+     |          The user data function new description. Max length is 256 characters.
+     |      ### Returns
+     |      ----
+     |      Response object from requests library. 200 OK
+     |
+     |  update_user_data_function_definition(self, workspace_id, user_data_function_id, parts, format=None, update_metadata=None)
+     |      Overrides the definition of the specified user data function.
+     |      ### Parameters
+     |      ----
+     |      workspace_id: str uuid
+     |          The workspace id. You can take it from Fabric URL
+     |      user_data_function_id: str uuid
+     |          The user data function id. You can take it from Fabric URL
+     |      parts: list
+     |          The user data function definition parts. Use build_user_data_function_parts to build them from local files.
+     |      format: str
+     |          The definition format. API create examples use UserDataFunctionV1; no default is documented.
+     |      update_metadata: bool
+     |          If True, the item metadata is updated with the .platform part.
+     |      ### Returns
+     |      ----
+     |      Response object from requests library. 200 OK or 202 Accepted
+     |
+     |  ----------------------------------------------------------------------
+     |  Data descriptors defined here:
+     |
+     |  __dict__
+     |      dictionary for instance variables
+     |
+     |  __weakref__
+     |      list of weak references to the object
+
+FILE
+    c:\users\ignaciobarrau\documents\github\simplepbi\simplepbi\fabric\userdatafunctions\__init__.py
+

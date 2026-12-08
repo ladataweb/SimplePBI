@@ -187,3 +187,8 @@ Bug fix for listing job instances. Adding gateway core api requests
 1.0.14 (20/10/2026)
 ------------------
 Adding git support at core to let update from git available automatically
+
+1.1.1 (8/12/2026)
+------------------
+Major release of Fabric categories. Updating semanticmodels, reports and datapipelines. 
+Adding new category requests for appbackends, dataagents, dataflows, environments, eventhouses, eventschemasets, eventstreams, lakehouses, notebooks, ontologies, orgapps, reflexes, sqlendpoints, userdatafunctions, variablelibraries, warehouses, warehousesnapshots

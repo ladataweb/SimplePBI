@@ -21,6 +21,8 @@ import requests
 from simplepbi import utils
 from simplepbi.fabric import semanticmodels
 import pandas as pd
+import io
+import pyarrow as pa
 import math
 
 class Datasets():
@@ -673,6 +675,89 @@ class Datasets():
             print("ERROR ", ex)
         except Exception as e:
             print("ERROR ", e)
+
+    def execute_dax_queries(self, dataset_id, query, culture = None, effectiveUsername = None, roles = None, memoryLimit = None, queryTimeout = None, schemaOnly = None, resultSetRowCountLimit = None):
+        """Executes Data Analysis Expressions (DAX) queries against the provided dataset. The dataset must reside in My workspace. The response is returned in the Apache Arrow format. Permissions or query errors will result in:
+        A response error, such as XMLA endpoint feature is disabled. Turn on the tenant setting 'Allow XMLA endpoints and Analyze in Excel with on-premises semantic models' to enable this feature..
+        A successful HTTP status code (200) with a record batch containing the error details.
+        ### Parameters
+        ----
+        dataset_id: str uuid
+            The Power Bi Dataset id. You can take it from PBI Service URL
+        query: str
+            DAX query returning a Table. Starts with EVALUATE
+        return_pandas: bool
+            Flag to specify if you want to return a dict response or a pandas dataframe of events.
+        ### Returns
+        ----
+        If return_pandas = True returns a Pandas dataframe concatenating iterations otherwise it returns a dict of the response
+        Response object from requests library. 200 OK
+        ### Limitations
+        ----
+        Check limitations at https://learn.microsoft.com/en-us/rest/api/power-bi/datasets/execute-dax-queries-in-group
+        ### Body example
+        ----
+        {
+            "query": "EVALUATE SUMMARIZECOLUMNS('Sales'[Region], \"Total\", SUM('Sales'[Amount]))",
+            "culture": "en-US",
+            "effectiveUsername": "user@contoso.com",
+            "roles": [
+                "SalesRole"
+            ],
+            "memoryLimit": "1024000",
+            "queryTimeout": 300,            
+            "schemaOnly": false,
+            "resultSetRowCountLimit": 100000
+        }        
+        """
+        try: 
+            url= "https://api.powerbi.com/v1.0/myorg/datasets/{}/executeDaxQueries".format(dataset_id)
+            body = {
+                "query": query
+            }
+            if culture != None:
+                body["culture"] = culture
+            if effectiveUsername != None:   
+                body["effectiveUsername"] = effectiveUsername
+            if roles != None:   
+                body["roles"] = roles
+            if memoryLimit != None: 
+                body["memoryLimit"] = memoryLimit
+            if queryTimeout != None:
+                body["queryTimeout"] = queryTimeout 
+            if schemaOnly != None:
+                body["schemaOnly"] = schemaOnly
+            if resultSetRowCountLimit != None:
+                body["resultSetRowCountLimit"] = resultSetRowCountLimit
+            headers={'Content-Type': 'application/json', "Authorization": "Bearer {}".format(self.token)}
+            res = requests.post(url, data = json.dumps(body), headers = headers)      
+            res.raise_for_status()
+            stream = io.BytesIO(res.content)
+            results = []
+
+            while stream.tell() < len(res.content):
+                try:
+                    reader = pa.ipc.open_stream(stream)
+                    table = reader.read_all()
+                    metadata = {
+                        k.decode(): v.decode()
+                        for k, v in (reader.schema.metadata or {}).items()
+                    }
+                    if metadata.get("IsError") == "true":
+                        raise RuntimeError(
+                            f"Query error [{metadata.get('FaultCode')}]: "
+                            f"{metadata.get('FaultString')}"
+                        )
+                    else:
+                        results.append(table)
+                except pa.ArrowInvalid:
+                    break
+        except requests.exceptions.HTTPError as ex:
+            print("ERROR ", ex)
+        except Exception as e:
+            print("ERROR ", e)
+            
+        
             
     def update_parameters(self, dataset_id, updateDetails):
         """Updates the parameters values for the specified dataset from My workspace.

@@ -1,0 +1,180 @@
+Python Library Documentation: package simplepbi.fabric.eventschemasets in simplepbi.fabric
+
+NAME
+    simplepbi.fabric.eventschemasets
+
+DESCRIPTION
+    .
+               @@@@@@@@@@
+           @@@@..........@@@@
+        @@@         .        @@@
+      @@.           .         . @@
+     @  .     _     .         .   @
+    @........| |...................@    *********************************************
+    @      . | |   _____  .        @
+    @      . | |  |  __ \ .        @    La Data Web
+    @      . | |__| |  | |.   ***  @
+    @........|____| |  | |...*   *.@    Copyright © 2025 Ignacio Barrau
+    @   .       . | |__| |. *     *@
+    @   .       . |_____/ . *     *@    *********************************************
+    @   .       .         . *     *@
+    @   .       .         . *******@
+    @@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+
+PACKAGE CONTENTS
+
+
+CLASSES
+    builtins.object
+        EventSchemaSet
+
+    class EventSchemaSet(builtins.object)
+     |  EventSchemaSet(token)
+     |
+     |  Simple library to use the api and obtain eventschemasets item from it.
+     |
+     |  Methods defined here:
+     |
+     |  __init__(self, token)
+     |      Create a simplePBI object to request fabric eventschemasets item API
+     |      Args:
+     |          token: String
+     |              Bearer Token to use the Rest API
+     |
+     |  build_event_schema_set_parts(self, item_path, format=None)
+     |      Builds the event schema set definition parts from the files in a local folder.
+     |      ### Parameters
+     |      ----
+     |      item_path: str
+     |          Path to the local event schema set folder.
+     |      format: str
+     |          Leave None; supported format names are not documented. Takes root EventSchemaSetDefinition.json and .platform.
+     |          Git, editor and build folders are skipped.
+     |      ### Returns
+     |      ----
+     |      List:
+     |          A list of parts with path, Base64 payload and payloadType to use in update_event_schema_set_definition.
+     |
+     |  create_event_schema_set(self, workspace_id, displayName, description=None, definition=None, sensitivity_label_settings=None)
+     |      Creates an event schema set in the specified workspace. (Preview/beta API)
+     |      ### Parameters
+     |      ----
+     |      workspace_id: str uuid
+     |          The workspace id. You can take it from Fabric URL
+     |      displayName: str
+     |          The event schema set display name.
+     |      description: str
+     |          The event schema set description. Max length is 256 characters.
+     |      definition: dict
+     |          The event schema set definition with format and parts. Use build_event_schema_set_parts to build the parts.
+     |      sensitivity_label_settings: dict
+     |          Sensitivity label settings of the item.
+     |      ### Returns
+     |      ----
+     |      Response object from requests library. 201 Created or 202 Accepted
+     |
+     |  delete_event_schema_set(self, workspace_id, event_schema_set_id, hard_delete=None)
+     |      Deletes the specified event schema set from the specified workspace. (Preview/beta API)
+     |      ### Parameters
+     |      ----
+     |      workspace_id: str uuid
+     |          The workspace id. You can take it from Fabric URL
+     |      event_schema_set_id: str uuid
+     |          The event schema set id. You can take it from Fabric URL
+     |      hard_delete: bool
+     |          If True, the event schema set is permanently deleted. If None, Fabric default behavior is used.
+     |      ### Returns
+     |      ----
+     |      Response object from requests library. 200 OK
+     |
+     |  get_event_schema_set(self, workspace_id, event_schema_set_id)
+     |      Returns properties of the specified event schema set. (Preview/beta API)
+     |      ### Parameters
+     |      ----
+     |      workspace_id: str uuid
+     |          The workspace id. You can take it from Fabric URL
+     |      event_schema_set_id: str uuid
+     |          The event schema set id. You can take it from Fabric URL
+     |      ### Returns
+     |      ----
+     |      Dict:
+     |          A dictionary containing the event schema set properties.
+     |
+     |  get_event_schema_set_definition(self, workspace_id, event_schema_set_id, format=None)
+     |      Returns the public definition of the specified event schema set. Waits for the long running operation when needed. (Preview/beta API)
+     |      ### Parameters
+     |      ----
+     |      workspace_id: str uuid
+     |          The workspace id. You can take it from Fabric URL
+     |      event_schema_set_id: str uuid
+     |          The event schema set id. You can take it from Fabric URL
+     |      format: str
+     |          The definition format. The API does not document supported format values or a default.
+     |      ### Returns
+     |      ----
+     |      Dict:
+     |          A dictionary containing the event schema set definition.
+     |
+     |  list_event_schema_sets(self, workspace_id, recursive=None, root_folder_id=None, return_pandas=False)
+     |      Returns a list of event schema sets in the specified workspace getting all the paginated results. (Preview/beta API)
+     |      ### Parameters
+     |      ----
+     |      workspace_id: str uuid
+     |          The workspace id. You can take it from Fabric URL
+     |      recursive: bool
+     |          Lists items in folders and nested folders when True. Fabric default is True.
+     |      root_folder_id: str uuid
+     |          Lists items in the root folder specified. Default is the workspace root.
+     |      return_pandas: bool
+     |          If True, returns a pandas DataFrame. Default is False, returns a dictionary.
+     |      ### Returns
+     |      ----
+     |      Dict:
+     |          A dictionary containing all the event schema sets in the workspace.
+     |
+     |  update_event_schema_set(self, workspace_id, event_schema_set_id, displayName=None, description=None)
+     |      Updates the properties of the specified event schema set. (Preview/beta API)
+     |      ### Parameters
+     |      ----
+     |      workspace_id: str uuid
+     |          The workspace id. You can take it from Fabric URL
+     |      event_schema_set_id: str uuid
+     |          The event schema set id. You can take it from Fabric URL
+     |      displayName: str
+     |          The event schema set new display name.
+     |      description: str
+     |          The event schema set new description. Max length is 256 characters.
+     |      ### Returns
+     |      ----
+     |      Response object from requests library. 200 OK
+     |
+     |  update_event_schema_set_definition(self, workspace_id, event_schema_set_id, parts, format=None, update_metadata=None)
+     |      Overrides the definition of the specified event schema set. (Preview/beta API)
+     |      ### Parameters
+     |      ----
+     |      workspace_id: str uuid
+     |          The workspace id. You can take it from Fabric URL
+     |      event_schema_set_id: str uuid
+     |          The event schema set id. You can take it from Fabric URL
+     |      parts: list
+     |          The event schema set definition parts. Use build_event_schema_set_parts to build them from local files.
+     |      format: str
+     |          The definition format. The API does not document supported format values or a default.
+     |      update_metadata: bool
+     |          If True, the item metadata is updated with the .platform part.
+     |      ### Returns
+     |      ----
+     |      Response object from requests library. 200 OK or 202 Accepted
+     |
+     |  ----------------------------------------------------------------------
+     |  Data descriptors defined here:
+     |
+     |  __dict__
+     |      dictionary for instance variables
+     |
+     |  __weakref__
+     |      list of weak references to the object
+
+FILE
+    c:\users\ignaciobarrau\documents\github\simplepbi\simplepbi\fabric\eventschemasets\__init__.py
+

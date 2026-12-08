@@ -1,0 +1,192 @@
+Python Library Documentation: package simplepbi.fabric.sqlendpoints in simplepbi.fabric
+
+NAME
+    simplepbi.fabric.sqlendpoints
+
+DESCRIPTION
+    .
+               @@@@@@@@@@
+           @@@@..........@@@@
+        @@@         .        @@@
+      @@.           .         . @@
+     @  .     _     .         .   @
+    @........| |...................@    *********************************************
+    @      . | |   _____  .        @
+    @      . | |  |  __ \ .        @    La Data Web
+    @      . | |__| |  | |.   ***  @
+    @........|____| |  | |...*   *.@    Copyright © 2025 Ignacio Barrau
+    @   .       . | |__| |. *     *@
+    @   .       . |_____/ . *     *@    *********************************************
+    @   .       .         . *     *@
+    @   .       .         . *******@
+    @@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+
+PACKAGE CONTENTS
+
+
+CLASSES
+    builtins.object
+        SQLEndpoint
+
+    class SQLEndpoint(builtins.object)
+     |  SQLEndpoint(token)
+     |
+     |  Simple library to use the api and obtain sqlendpoints item from it.
+     |
+     |  Methods defined here:
+     |
+     |  __init__(self, token)
+     |      Create a simplePBI object to request fabric sqlendpoints item API
+     |      Args:
+     |          token: String
+     |              Bearer Token to use the Rest API
+     |
+     |  get_connection_string(self, workspace_id, sql_endpoint_id, guest_tenant_id=None, private_link_type=None)
+     |      Returns the SQL connection string of the specified SQL endpoint.
+     |      ### Parameters
+     |      ----
+     |      workspace_id: str uuid
+     |          The workspace id. You can take it from Fabric URL
+     |      sql_endpoint_id: str uuid
+     |          The SQL endpoint id. You can take it from Fabric URL
+     |      guest_tenant_id: str uuid
+     |          The guest tenant id when the user tenant differs from the endpoint tenant.
+     |      private_link_type: str
+     |          The private link type. Options: None, Workspace.
+     |      ### Returns
+     |      ----
+     |      Dict:
+     |          A dictionary containing the operation result.
+     |
+     |  get_sql_audit_settings(self, workspace_id, sql_endpoint_id)
+     |      Returns the SQL audit settings of the specified SQL endpoint.
+     |      ### Parameters
+     |      ----
+     |      workspace_id: str uuid
+     |          The workspace id. You can take it from Fabric URL
+     |      sql_endpoint_id: str uuid
+     |          The SQL endpoint id. You can take it from Fabric URL
+     |      ### Returns
+     |      ----
+     |      Dict:
+     |          A dictionary containing the operation result.
+     |
+     |  get_sql_endpoint_metadata_sync_migration_status(self, workspace_id, sql_endpoint_id)
+     |      Returns metadata sync architecture and migration status (Preview API).
+     |      ### Parameters
+     |      ----
+     |      workspace_id: str uuid
+     |          The workspace id. You can take it from Fabric URL
+     |      sql_endpoint_id: str uuid
+     |          The SQL endpoint id. You can take it from Fabric URL
+     |      ### Returns
+     |      ----
+     |      Dict:
+     |          A dictionary containing the operation result.
+     |
+     |  list_sql_endpoints(self, workspace_id, recursive=None, root_folder_id=None, return_pandas=False)
+     |      Returns all SQL endpoints in the specified workspace, following all result pages.
+     |      ### Parameters
+     |      ----
+     |      workspace_id: str uuid
+     |          The workspace id. You can take it from Fabric URL
+     |      recursive: bool
+     |          Lists nested folders when True. The service default is True.
+     |      root_folder_id: str uuid
+     |          The root folder id to filter by. Defaults to the workspace root.
+     |      return_pandas: bool
+     |          If True, returns a pandas DataFrame. Default is False, returns a dictionary.
+     |      ### Returns
+     |      ----
+     |      Dict or pandas.DataFrame:
+     |          All paginated results, optionally as a pandas DataFrame.
+     |
+     |  preflight_sql_endpoint_metadata_sync_upgrade(self, workspace_id, sql_endpoint_id)
+     |      Assesses metadata sync upgrade readiness without converting tables (Preview API). Waits for the LRO result.
+     |      ### Parameters
+     |      ----
+     |      workspace_id: str uuid
+     |          The workspace id. You can take it from Fabric URL
+     |      sql_endpoint_id: str uuid
+     |          The SQL endpoint id. You can take it from Fabric URL
+     |      ### Returns
+     |      ----
+     |      Dict:
+     |          A dictionary containing the operation result.
+     |
+     |  refresh_sql_endpoint_metadata(self, workspace_id, sql_endpoint_id, recreate_tables=None, tables=None, timeout=None)
+     |      Refreshes SQL endpoint tables and waits for the long running operation result when needed.
+     |      ### Parameters
+     |      ----
+     |      workspace_id: str uuid
+     |          The workspace id. You can take it from Fabric URL
+     |      sql_endpoint_id: str uuid
+     |          The SQL endpoint id. You can take it from Fabric URL
+     |      recreate_tables: bool
+     |          Drops and recreates tables during refresh. Service default is False; scoped to tables if provided.
+     |      tables: list
+     |          Schema/tableNames dictionaries selecting at most 25 tables. Omitted or empty refreshes all tables.
+     |      timeout: dict
+     |          Duration with timeUnit and value. Defaults to 15 minutes; maximum is 24 hours.
+     |      ### Returns
+     |      ----
+     |      Dict:
+     |          A dictionary containing the operation result.
+     |
+     |  set_audit_actions_and_groups(self, workspace_id, sql_endpoint_id, set_audit_actions_and_groups_request)
+     |      Replaces SQL endpoint audit actions and groups with the supplied JSON array.
+     |      ### Parameters
+     |      ----
+     |      workspace_id: str uuid
+     |          The workspace id. You can take it from Fabric URL
+     |      sql_endpoint_id: str uuid
+     |          The SQL endpoint id. You can take it from Fabric URL
+     |      set_audit_actions_and_groups_request: list
+     |          The audit action and group names. Sent as a top-level JSON array, not an object.
+     |      ### Returns
+     |      ----
+     |      Response object from requests library. 200 OK
+     |
+     |  update_sql_audit_settings(self, workspace_id, sql_endpoint_id, state=None, retention_days=None, predicate_expression=None)
+     |      Updates the SQL audit settings of the specified SQL endpoint.
+     |      ### Parameters
+     |      ----
+     |      workspace_id: str uuid
+     |          The workspace id. You can take it from Fabric URL
+     |      sql_endpoint_id: str uuid
+     |          The SQL endpoint id. You can take it from Fabric URL
+     |      state: str
+     |          The SQL audit state. Options: Enabled, Disabled.
+     |      retention_days: int
+     |          Retention days. Zero indicates indefinite retention.
+     |      predicate_expression: str
+     |          Audit predicate without WHERE (maximum 3,000 characters). Omit to keep the current predicate; empty string removes it.
+     |      ### Returns
+     |      ----
+     |      Response object from requests library. 200 OK
+     |
+     |  upgrade_sql_endpoint_metadata_sync(self, workspace_id, sql_endpoint_id)
+     |      Migrates SQL endpoint tables to metadata sync v2 (Preview API). Waits for the LRO result.
+     |      ### Parameters
+     |      ----
+     |      workspace_id: str uuid
+     |          The workspace id. You can take it from Fabric URL
+     |      sql_endpoint_id: str uuid
+     |          The SQL endpoint id. You can take it from Fabric URL
+     |      ### Returns
+     |      ----
+     |      Dict:
+     |          A dictionary containing the operation result.
+     |
+     |  ----------------------------------------------------------------------
+     |  Data descriptors defined here:
+     |
+     |  __dict__
+     |      dictionary for instance variables
+     |
+     |  __weakref__
+     |      list of weak references to the object
+
+FILE
+    c:\users\ignaciobarrau\documents\github\simplepbi\simplepbi\fabric\sqlendpoints\__init__.py
+

@@ -1,0 +1,301 @@
+Python Library Documentation: package simplepbi.fabric.dataflows in simplepbi.fabric
+
+NAME
+    simplepbi.fabric.dataflows
+
+DESCRIPTION
+    .
+               @@@@@@@@@@
+           @@@@..........@@@@
+        @@@         .        @@@
+      @@.           .         . @@
+     @  .     _     .         .   @
+    @........| |...................@    *********************************************
+    @      . | |   _____  .        @
+    @      . | |  |  __ \ .        @    La Data Web
+    @      . | |__| |  | |.   ***  @
+    @........|____| |  | |...*   *.@    Copyright © 2025 Ignacio Barrau
+    @   .       . | |__| |. *     *@
+    @   .       . |_____/ . *     *@    *********************************************
+    @   .       .         . *     *@
+    @   .       .         . *******@
+    @@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+
+PACKAGE CONTENTS
+
+
+CLASSES
+    builtins.object
+        Dataflow
+
+    class Dataflow(builtins.object)
+     |  Dataflow(token)
+     |
+     |  Simple library to use the api and obtain dataflows item from it.
+     |
+     |  Methods defined here:
+     |
+     |  __init__(self, token)
+     |      Create a simplePBI object to request fabric dataflows item API
+     |      Args:
+     |          token: String
+     |              Bearer Token to use the Rest API
+     |
+     |  build_dataflow_parts(self, item_path, format=None)
+     |      Builds the dataflow definition parts from the files in a local folder.
+     |      ### Parameters
+     |      ----
+     |      item_path: str
+     |          Path to the local dataflow folder. Git, editor and build folders are skipped.
+     |      format: str
+     |          No named formats are documented; leave as None. Includes root queryMetadata.json, mashup.pq, *.mdf and .platform.
+     |      ### Returns
+     |      ----
+     |      List:
+     |          A sorted list of parts with path, Base64 payload and payloadType to use in update_dataflow_definition.
+     |
+     |  create_dataflow(self, workspace_id, displayName, description=None, definition=None, folder_id=None, sensitivity_label_settings=None)
+     |      Creates a dataflow in the specified workspace.
+     |      ### Parameters
+     |      ----
+     |      workspace_id: str uuid
+     |          The workspace id. You can take it from Fabric URL
+     |      displayName: str
+     |          The dataflow display name.
+     |      description: str
+     |          The dataflow description. Max length is 256 characters.
+     |      definition: dict
+     |          The dataflow definition with format and parts. Use build_dataflow_parts to build the parts.
+     |      folder_id: str uuid
+     |          The destination folder id. If not specified, the dataflow is created in the workspace root.
+     |      sensitivity_label_settings: dict
+     |          Sensitivity label settings of the item.
+     |      ### Returns
+     |      ----
+     |      Response object from requests library. 201 Created or 202 Accepted
+     |
+     |  delete_dataflow(self, workspace_id, dataflow_id, hard_delete=None)
+     |      Deletes the specified dataflow from the specified workspace.
+     |      ### Parameters
+     |      ----
+     |      workspace_id: str uuid
+     |          The workspace id. You can take it from Fabric URL
+     |      dataflow_id: str uuid
+     |          The dataflow id. You can take it from Fabric URL
+     |      hard_delete: bool
+     |          If True, the dataflow is permanently deleted. If None, Fabric default behavior is used.
+     |      ### Returns
+     |      ----
+     |      Response object from requests library. 200 OK
+     |
+     |  discover_dataflow_parameters(self, workspace_id, dataflow_id, return_pandas=False)
+     |      Retrieves all parameters defined in the specified dataflow, getting all the paginated results.
+     |      ### Parameters
+     |      ----
+     |      workspace_id: str uuid
+     |          The workspace id. You can take it from Fabric URL
+     |      dataflow_id: str uuid
+     |          The dataflow id. You can take it from Fabric URL
+     |      return_pandas: bool
+     |          If True, returns a pandas DataFrame. Default is False, returns a dictionary.
+     |      ### Returns
+     |      ----
+     |      A dictionary containing all results, or a pandas DataFrame when return_pandas is True.
+     |
+     |  execute_query(self, workspace_id, dataflow_id, query_name, custom_mashup_document=None, accept=None)
+     |      Executes a dataflow query and returns its stream. Queries may run for at most 230 seconds.
+     |      ### Parameters
+     |      ----
+     |      workspace_id: str uuid
+     |          The workspace id. You can take it from Fabric URL
+     |      dataflow_id: str uuid
+     |          The dataflow id. You can take it from Fabric URL
+     |      query_name: str
+     |          The name of the query to execute.
+     |      custom_mashup_document: str
+     |          Custom mashup document overriding the default mashup.
+     |      accept: str
+     |          Response media type, such as application/vnd.apache.arrow.stream;pq-arrow-version=2. Omitted defaults to Arrow version 1.
+     |      ### Returns
+     |      ----
+     |      Bytes containing the Apache Arrow stream, a dictionary for JSON, or a 202 Accepted response.
+     |
+     |  get_dataflow(self, workspace_id, dataflow_id)
+     |      Returns properties of the specified dataflow.
+     |      ### Parameters
+     |      ----
+     |      workspace_id: str uuid
+     |          The workspace id. You can take it from Fabric URL
+     |      dataflow_id: str uuid
+     |          The dataflow id. You can take it from Fabric URL
+     |      ### Returns
+     |      ----
+     |      Dict:
+     |          A dictionary containing the dataflow properties.
+     |
+     |  get_dataflow_definition(self, workspace_id, dataflow_id, format=None)
+     |      Returns the public definition of the specified dataflow. Waits for the long running operation when needed.
+     |      ### Parameters
+     |      ----
+     |      workspace_id: str uuid
+     |          The workspace id. You can take it from Fabric URL
+     |      dataflow_id: str uuid
+     |          The dataflow id. You can take it from Fabric URL
+     |      format: str
+     |          The definition format. No named formats or default are documented.
+     |      ### Returns
+     |      ----
+     |      Dict:
+     |          A dictionary containing the dataflow definition.
+     |
+     |  list_dataflows(self, workspace_id, recursive=None, root_folder_id=None, return_pandas=False)
+     |      Returns a list of dataflows in the specified workspace getting all the paginated results.
+     |      ### Parameters
+     |      ----
+     |      workspace_id: str uuid
+     |          The workspace id. You can take it from Fabric URL
+     |      recursive: bool
+     |          Lists items in folders and nested folders when True. Fabric default is True.
+     |      root_folder_id: str uuid
+     |          Lists items in the root folder specified. Default is the workspace root.
+     |      return_pandas: bool
+     |          If True, returns a pandas DataFrame. Default is False, returns a dictionary.
+     |      ### Returns
+     |      ----
+     |      Dict:
+     |          A dictionary containing all the dataflows in the workspace.
+     |
+     |  list_readiness(self, workspace_id, page_size=None, return_pandas=False)
+     |      Lists all Gen1 dataflow upgrade readiness results in the workspace.
+     |      ### Parameters
+     |      ----
+     |      workspace_id: str uuid
+     |          The workspace id. You can take it from Fabric URL
+     |      page_size: int
+     |          Maximum results per page, between 1 and 30.
+     |      return_pandas: bool
+     |          If True, returns a pandas DataFrame. Default is False, returns a dictionary.
+     |      ### Returns
+     |      ----
+     |      A dictionary containing all results, or a pandas DataFrame when return_pandas is True.
+     |
+     |  run_on_demand_apply_changes(self, workspace_id, dataflow_id)
+     |      Runs an on-demand apply changes job for the dataflow.
+     |      ### Parameters
+     |      ----
+     |      workspace_id: str uuid
+     |          The workspace id. You can take it from Fabric URL
+     |      dataflow_id: str uuid
+     |          The dataflow id. You can take it from Fabric URL
+     |      ### Returns
+     |      ----
+     |      Response object from requests library. 202 Accepted; Location identifies the job instance.
+     |
+     |  run_on_demand_execute(self, workspace_id, dataflow_id, execution_data=None)
+     |      Runs an on-demand execute job for the dataflow.
+     |      ### Parameters
+     |      ----
+     |      workspace_id: str uuid
+     |          The workspace id. You can take it from Fabric URL
+     |      dataflow_id: str uuid
+     |          The dataflow id. You can take it from Fabric URL
+     |      execution_data: dict
+     |          Execution payload with executeOption and parameters (parameterName, type and value); needed for parameterized dataflows.
+     |      ### Returns
+     |      ----
+     |      Response object from requests library. 202 Accepted; Location identifies the job instance.
+     |
+     |  schedule_apply_changes(self, workspace_id, dataflow_id, configuration, enabled, execution_data=None)
+     |      Creates an apply changes schedule for the dataflow. At most 20 schedules are supported.
+     |      ### Parameters
+     |      ----
+     |      workspace_id: str uuid
+     |          The workspace id. You can take it from Fabric URL
+     |      dataflow_id: str uuid
+     |          The dataflow id. You can take it from Fabric URL
+     |      configuration: dict
+     |          Schedule configuration: Cron, Daily, Weekly or Monthly, with local time zone and start/end date times.
+     |      enabled: bool
+     |          Whether the schedule is enabled.
+     |      execution_data: dict
+     |          Static execution data for the scheduled job.
+     |      ### Returns
+     |      ----
+     |      Response object from requests library.
+     |
+     |  schedule_execute(self, workspace_id, dataflow_id, configuration, enabled, execution_data=None)
+     |      Creates an execute schedule for the dataflow. At most 20 schedules are supported.
+     |      ### Parameters
+     |      ----
+     |      workspace_id: str uuid
+     |          The workspace id. You can take it from Fabric URL
+     |      dataflow_id: str uuid
+     |          The dataflow id. You can take it from Fabric URL
+     |      configuration: dict
+     |          Schedule configuration: Cron, Daily, Weekly or Monthly, with local time zone and start/end date times.
+     |      enabled: bool
+     |          Whether the schedule is enabled.
+     |      execution_data: dict
+     |          Static execution data for the scheduled job.
+     |      ### Returns
+     |      ----
+     |      Response object from requests library.
+     |
+     |  update_dataflow(self, workspace_id, dataflow_id, displayName=None, description=None)
+     |      Updates the properties of the specified dataflow.
+     |      ### Parameters
+     |      ----
+     |      workspace_id: str uuid
+     |          The workspace id. You can take it from Fabric URL
+     |      dataflow_id: str uuid
+     |          The dataflow id. You can take it from Fabric URL
+     |      displayName: str
+     |          The dataflow new display name.
+     |      description: str
+     |          The dataflow new description. Max length is 256 characters.
+     |      ### Returns
+     |      ----
+     |      Response object from requests library. 200 OK
+     |
+     |  update_dataflow_definition(self, workspace_id, dataflow_id, parts, format=None, update_metadata=None)
+     |      Overrides the definition of the specified dataflow.
+     |      ### Parameters
+     |      ----
+     |      workspace_id: str uuid
+     |          The workspace id. You can take it from Fabric URL
+     |      dataflow_id: str uuid
+     |          The dataflow id. You can take it from Fabric URL
+     |      parts: list
+     |          The dataflow definition parts. Use build_dataflow_parts to build them from local files.
+     |      format: str
+     |          The definition format. No named formats or default are documented.
+     |      update_metadata: bool
+     |          If True, the item metadata is updated with the .platform part.
+     |      ### Returns
+     |      ----
+     |      Response object from requests library. 200 OK or 202 Accepted
+     |
+     |  upgrade_dataflows(self, workspace_id, dataflows)
+     |      Upgrades a batch of Gen1 dataflows to Gen2 in place, preserving their identifiers. Partial success is supported.
+     |      ### Parameters
+     |      ----
+     |      workspace_id: str uuid
+     |          The workspace id. You can take it from Fabric URL
+     |      dataflows: list
+     |          Between 1 and 50 objects with an id field. The request must not exceed 13,312 bytes.
+     |      ### Returns
+     |      ----
+     |      A dictionary containing the operation result, waiting for long running operations when needed.
+     |
+     |  ----------------------------------------------------------------------
+     |  Data descriptors defined here:
+     |
+     |  __dict__
+     |      dictionary for instance variables
+     |
+     |  __weakref__
+     |      list of weak references to the object
+
+FILE
+    c:\users\ignaciobarrau\documents\github\simplepbi\simplepbi\fabric\dataflows\__init__.py
+

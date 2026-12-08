@@ -41,6 +41,29 @@ CLASSES
      |          token: String
      |              Bearer Token to use the Rest API
      |
+     |  create_report(self, workspace_id, displayName, description=None, definition=None, creation_payload=None, folder_id=None, sensitivity_label_settings=None)
+     |      Creates a report in the specified workspace. Either definition or creation_payload is required, you can't use both at the same time.
+     |      ### Parameters
+     |      ----
+     |      workspace_id: str uuid
+     |          The workspace id. You can take it from Fabric URL
+     |      displayName: str
+     |          The report display name. The display name must follow naming rules according to item type.
+     |      description: str
+     |          The report description. Max length is 256 characters.
+     |      definition: dict
+     |          The report public definition like {"parts": [...]}. You can build the parts with simplepbi.fabric.core.Items(token).build_report_parts
+     |      creation_payload: dict
+     |          Creates an empty report connected to an existing semantic model.
+     |          E.g: {"semanticModelReference": {"referenceType": "ById", "itemId": "semantic_model_id", "workspaceId": "workspace_id"}}
+     |      folder_id: str uuid
+     |          The folder id. If not specified, the report is created in the workspace root.
+     |      sensitivity_label_settings: dict
+     |          The sensitivity label settings for the report.
+     |      ### Returns
+     |      ----
+     |      Response object from requests library. 201 Created or 202 Accepted
+     |
      |  delete_report(self, workspace_id, report_id)
      |      Deletes the specified report from the specified workspace.
      |      ### Parameters
@@ -105,6 +128,38 @@ CLASSES
      |      ### Returns
      |      ----
      |          A print with the stored files in the local filesystem path.
+     |
+     |  update_report(self, workspace_id, report_id, displayName=None, description=None)
+     |      Updates the properties of the specified report.
+     |      ### Parameters
+     |      ----
+     |      workspace_id: str uuid
+     |          The workspace id. You can take it from Fabric URL
+     |      report_id: str uuid
+     |          The report id. You can take it from Fabric URL
+     |      displayName: str
+     |          The report new display name.
+     |      description: str
+     |          The report new description. Max length is 256 characters.
+     |      ### Returns
+     |      ----
+     |      Response object from requests library. 200 OK
+     |
+     |  update_report_definition(self, workspace_id, report_id, parts, update_metadata=None)
+     |      Overrides the definition of the specified report. It doesn't affect its sensitivity label.
+     |      ### Parameters
+     |      ----
+     |      workspace_id: str uuid
+     |          The workspace id. You can take it from Fabric URL
+     |      report_id: str uuid
+     |          The report id. You can take it from Fabric URL
+     |      parts: list
+     |          The report definition parts. You can build them with simplepbi.fabric.core.Items(token).build_report_parts
+     |      update_metadata: bool
+     |          If True, the item metadata is updated with the .platform part.
+     |      ### Returns
+     |      ----
+     |      Response object from requests library. 200 OK or 202 Accepted
      |
      |  ----------------------------------------------------------------------
      |  Data descriptors defined here:

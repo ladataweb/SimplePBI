@@ -1,0 +1,197 @@
+Python Library Documentation: package simplepbi.fabric.reflexes in simplepbi.fabric
+
+NAME
+    simplepbi.fabric.reflexes
+
+DESCRIPTION
+    .
+               @@@@@@@@@@
+           @@@@..........@@@@
+        @@@         .        @@@
+      @@.           .         . @@
+     @  .     _     .         .   @
+    @........| |...................@    *********************************************
+    @      . | |   _____  .        @
+    @      . | |  |  __ \ .        @    La Data Web
+    @      . | |__| |  | |.   ***  @
+    @........|____| |  | |...*   *.@    Copyright © 2025 Ignacio Barrau
+    @   .       . | |__| |. *     *@
+    @   .       . |_____/ . *     *@    *********************************************
+    @   .       .         . *     *@
+    @   .       .         . *******@
+    @@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+
+PACKAGE CONTENTS
+
+
+CLASSES
+    builtins.object
+        Reflex
+
+    class Reflex(builtins.object)
+     |  Reflex(token)
+     |
+     |  Simple library to use the api and obtain reflexes item from it.
+     |
+     |  Methods defined here:
+     |
+     |  __init__(self, token)
+     |      Create a simplePBI object to request fabric reflexes item API
+     |      Args:
+     |          token: String
+     |              Bearer Token to use the Rest API
+     |
+     |  build_reflex_parts(self, item_path, format='json')
+     |      Builds the reflex definition parts from the files in a local folder.
+     |      ### Parameters
+     |      ----
+     |      item_path: str
+     |          Path to the local reflex folder.
+     |      format: str
+     |          The definition format. Only json is supported; includes root ReflexEntities.json.
+     |          Also includes root .platform when present. Git, editor and build folders are skipped.
+     |      ### Returns
+     |      ----
+     |      List:
+     |          Sorted parts with path, Base64 payload and payloadType to use in update_reflex_definition.
+     |
+     |  create_reflex(self, workspace_id, displayName, description=None, definition=None, folder_id=None, sensitivity_label_settings=None)
+     |      Creates a reflex in the specified workspace.
+     |      ### Parameters
+     |      ----
+     |      workspace_id: str uuid
+     |          The workspace id. You can take it from Fabric URL
+     |      displayName: str
+     |          The reflex display name.
+     |      description: str
+     |          The reflex description. Max length is 256 characters.
+     |      definition: dict
+     |          The reflex definition with format and parts. Use build_reflex_parts to build the parts.
+     |      folder_id: str uuid
+     |          The destination folder id. If not specified, the reflex is created in the workspace root.
+     |      sensitivity_label_settings: dict
+     |          Sensitivity label settings of the item.
+     |      ### Returns
+     |      ----
+     |      Response object from requests library. 201 Created or 202 Accepted
+     |
+     |  delete_reflex(self, workspace_id, reflex_id, hard_delete=None)
+     |      Deletes the specified reflex from the specified workspace.
+     |      ### Parameters
+     |      ----
+     |      workspace_id: str uuid
+     |          The workspace id. You can take it from Fabric URL
+     |      reflex_id: str uuid
+     |          The reflex id. You can take it from Fabric URL
+     |      hard_delete: bool
+     |          If True, the reflex is permanently deleted. If None, Fabric default behavior is used.
+     |      ### Returns
+     |      ----
+     |      Response object from requests library. 200 OK
+     |
+     |  get_reflex(self, workspace_id, reflex_id)
+     |      Returns properties of the specified reflex.
+     |      ### Parameters
+     |      ----
+     |      workspace_id: str uuid
+     |          The workspace id. You can take it from Fabric URL
+     |      reflex_id: str uuid
+     |          The reflex id. You can take it from Fabric URL
+     |      ### Returns
+     |      ----
+     |      Dict:
+     |          A dictionary containing the reflex properties.
+     |
+     |  get_reflex_definition(self, workspace_id, reflex_id, format=None)
+     |      Returns the public definition of the specified reflex. Waits for the long running operation when needed.
+     |      ### Parameters
+     |      ----
+     |      workspace_id: str uuid
+     |          The workspace id. You can take it from Fabric URL
+     |      reflex_id: str uuid
+     |          The reflex id. You can take it from Fabric URL
+     |      format: str
+     |          The definition format. Options: json
+     |      ### Returns
+     |      ----
+     |      Dict:
+     |          A dictionary containing the reflex definition.
+     |
+     |  list_reflexes(self, workspace_id, recursive=None, root_folder_id=None, return_pandas=False)
+     |      Returns a list of reflexes in the specified workspace getting all the paginated results.
+     |      ### Parameters
+     |      ----
+     |      workspace_id: str uuid
+     |          The workspace id. You can take it from Fabric URL
+     |      recursive: bool
+     |          Lists items in folders and nested folders when True. Fabric default is True.
+     |      root_folder_id: str uuid
+     |          Lists items in the root folder specified. Default is the workspace root.
+     |      return_pandas: bool
+     |          If True, returns a pandas DataFrame. Default is False, returns a dictionary.
+     |      ### Returns
+     |      ----
+     |      Dict:
+     |          A dictionary containing all the reflexes in the workspace.
+     |
+     |  query_activations(self, workspace_id, reflex_id, query)
+     |      Executes a KQL query against the activation records of the specified Reflex.
+     |      ### Parameters
+     |      ----
+     |      workspace_id: str uuid
+     |          The workspace id. You can take it from Fabric URL
+     |      reflex_id: str uuid
+     |          The reflex id. You can take it from Fabric URL
+     |      query: str
+     |          The KQL query. Maximum length is 1,048,576 characters. Wildcard union is not supported.
+     |      ### Returns
+     |      ----
+     |      Dict:
+     |          A dictionary containing the operation result.
+     |
+     |  update_reflex(self, workspace_id, reflex_id, displayName=None, description=None)
+     |      Updates the properties of the specified reflex.
+     |      ### Parameters
+     |      ----
+     |      workspace_id: str uuid
+     |          The workspace id. You can take it from Fabric URL
+     |      reflex_id: str uuid
+     |          The reflex id. You can take it from Fabric URL
+     |      displayName: str
+     |          The reflex new display name.
+     |      description: str
+     |          The reflex new description. Max length is 256 characters.
+     |      ### Returns
+     |      ----
+     |      Response object from requests library. 200 OK
+     |
+     |  update_reflex_definition(self, workspace_id, reflex_id, parts, format=None, update_metadata=None)
+     |      Overrides the definition of the specified reflex.
+     |      ### Parameters
+     |      ----
+     |      workspace_id: str uuid
+     |          The workspace id. You can take it from Fabric URL
+     |      reflex_id: str uuid
+     |          The reflex id. You can take it from Fabric URL
+     |      parts: list
+     |          The reflex definition parts. Use build_reflex_parts to build them from local files.
+     |      format: str
+     |          The definition format. Options: json
+     |      update_metadata: bool
+     |          If True, the item metadata is updated with the .platform part.
+     |      ### Returns
+     |      ----
+     |      Response object from requests library. 200 OK or 202 Accepted
+     |
+     |  ----------------------------------------------------------------------
+     |  Data descriptors defined here:
+     |
+     |  __dict__
+     |      dictionary for instance variables
+     |
+     |  __weakref__
+     |      list of weak references to the object
+
+FILE
+    c:\users\ignaciobarrau\documents\github\simplepbi\simplepbi\fabric\reflexes\__init__.py
+

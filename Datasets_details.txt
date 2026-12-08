@@ -211,6 +211,40 @@ CLASSES
      |      ----
      |      Response object from requests library. 202 OK
      |
+     |  execute_dax_queries(self, dataset_id, query, culture=None, effectiveUsername=None, roles=None, memoryLimit=None, queryTimeout=None, schemaOnly=None, resultSetRowCountLimit=None)
+     |      Executes Data Analysis Expressions (DAX) queries against the provided dataset. The dataset must reside in My workspace. The response is returned in the Apache Arrow format. Permissions or query errors will result in:
+     |      A response error, such as XMLA endpoint feature is disabled. Turn on the tenant setting 'Allow XMLA endpoints and Analyze in Excel with on-premises semantic models' to enable this feature..
+     |      A successful HTTP status code (200) with a record batch containing the error details.
+     |      ### Parameters
+     |      ----
+     |      dataset_id: str uuid
+     |          The Power Bi Dataset id. You can take it from PBI Service URL
+     |      query: str
+     |          DAX query returning a Table. Starts with EVALUATE
+     |      return_pandas: bool
+     |          Flag to specify if you want to return a dict response or a pandas dataframe of events.
+     |      ### Returns
+     |      ----
+     |      If return_pandas = True returns a Pandas dataframe concatenating iterations otherwise it returns a dict of the response
+     |      Response object from requests library. 200 OK
+     |      ### Limitations
+     |      ----
+     |      Check limitations at https://learn.microsoft.com/en-us/rest/api/power-bi/datasets/execute-dax-queries-in-group
+     |      ### Body example
+     |      ----
+     |      {
+     |          "query": "EVALUATE SUMMARIZECOLUMNS('Sales'[Region], "Total", SUM('Sales'[Amount]))",
+     |          "culture": "en-US",
+     |          "effectiveUsername": "user@contoso.com",
+     |          "roles": [
+     |              "SalesRole"
+     |          ],
+     |          "memoryLimit": "1024000",
+     |          "queryTimeout": 300,
+     |          "schemaOnly": false,
+     |          "resultSetRowCountLimit": 100000
+     |      }
+     |
      |  execute_queries(self, dataset_id, query, return_pandas=False)
      |      Executes Data Analysis Expressions (DAX) queries against the provided dataset. The dataset must reside in My workspace or another new workspace experience workspace.
      |      DAX query errors will result in: A response error, such as DAX query failure. A failure HTTP status code (400).

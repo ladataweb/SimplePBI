@@ -1,0 +1,131 @@
+Python Library Documentation: package simplepbi.fabric.appbackends in simplepbi.fabric
+
+NAME
+    simplepbi.fabric.appbackends
+
+DESCRIPTION
+    .
+               @@@@@@@@@@
+           @@@@..........@@@@
+        @@@         .        @@@
+      @@.           .         . @@
+     @  .     _     .         .   @
+    @........| |...................@    *********************************************
+    @      . | |   _____  .        @
+    @      . | |  |  __ \ .        @    La Data Web
+    @      . | |__| |  | |.   ***  @
+    @........|____| |  | |...*   *.@    Copyright © 2025 Ignacio Barrau
+    @   .       . | |__| |. *     *@
+    @   .       . |_____/ . *     *@    *********************************************
+    @   .       .         . *     *@
+    @   .       .         . *******@
+    @@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+
+PACKAGE CONTENTS
+
+
+CLASSES
+    builtins.object
+        AppBackend
+
+    class AppBackend(builtins.object)
+     |  AppBackend(token)
+     |
+     |  Simple library to use the api and obtain appbackends item from it.
+     |
+     |  Methods defined here:
+     |
+     |  __init__(self, token)
+     |      Create a simplePBI object to request fabric appbackends item API
+     |      Args:
+     |          token: String
+     |              Bearer Token to use the Rest API
+     |
+     |  create_app_backend(self, workspace_id, displayName, description=None, folder_id=None, sensitivity_label_settings=None)
+     |      Creates an AppBackend in the specified workspace. (Preview/beta API)
+     |      ### Parameters
+     |      ----
+     |      workspace_id: str uuid
+     |          The workspace id. You can take it from Fabric URL
+     |      displayName: str
+     |          The app_backend display name.
+     |      description: str
+     |          The app_backend description. Max length is 256 characters.
+     |      folder_id: str uuid
+     |          The destination folder id. If not specified, the AppBackend is created in the workspace root.
+     |      sensitivity_label_settings: dict
+     |          Sensitivity label settings of the item.
+     |      ### Returns
+     |      ----
+     |      Response object from requests library. 201 Created or 202 Accepted
+     |
+     |  delete_app_backend(self, workspace_id, app_backend_id)
+     |      Deletes the specified app_backend from the specified workspace. (Preview/beta API)
+     |      ### Parameters
+     |      ----
+     |      workspace_id: str uuid
+     |          The workspace id. You can take it from Fabric URL
+     |      app_backend_id: str uuid
+     |          The app_backend id. You can take it from Fabric URL
+     |      ### Returns
+     |      ----
+     |      Response object from requests library. 200 OK
+     |
+     |  get_app_backend(self, workspace_id, app_backend_id)
+     |      Returns properties of the specified app_backend. (Preview/beta API)
+     |      ### Parameters
+     |      ----
+     |      workspace_id: str uuid
+     |          The workspace id. You can take it from Fabric URL
+     |      app_backend_id: str uuid
+     |          The app_backend id. You can take it from Fabric URL
+     |      ### Returns
+     |      ----
+     |      Dict:
+     |          A dictionary containing the AppBackend properties.
+     |
+     |  list_app_backends(self, workspace_id, recursive=None, root_folder_id=None, return_pandas=False)
+     |      Returns a list of AppBackends in the specified workspace getting all the paginated results. (Preview/beta API)
+     |      ### Parameters
+     |      ----
+     |      workspace_id: str uuid
+     |          The workspace id. You can take it from Fabric URL
+     |      recursive: bool
+     |          Lists items in folders and nested folders when True. Fabric default is True.
+     |      root_folder_id: str uuid
+     |          Lists items in the root folder specified. Default is the workspace root.
+     |      return_pandas: bool
+     |          If True, returns a pandas DataFrame. Default is False, returns a dictionary.
+     |      ### Returns
+     |      ----
+     |      Dict:
+     |          A dictionary containing all the AppBackends in the workspace.
+     |
+     |  update_app_backend(self, workspace_id, app_backend_id, displayName=None, description=None)
+     |      Updates the properties of the specified app_backend. (Preview/beta API)
+     |      ### Parameters
+     |      ----
+     |      workspace_id: str uuid
+     |          The workspace id. You can take it from Fabric URL
+     |      app_backend_id: str uuid
+     |          The app_backend id. You can take it from Fabric URL
+     |      displayName: str
+     |          The app_backend new display name.
+     |      description: str
+     |          The app_backend new description. Max length is 256 characters.
+     |      ### Returns
+     |      ----
+     |      Response object from requests library. 200 OK
+     |
+     |  ----------------------------------------------------------------------
+     |  Data descriptors defined here:
+     |
+     |  __dict__
+     |      dictionary for instance variables
+     |
+     |  __weakref__
+     |      list of weak references to the object
+
+FILE
+    c:\users\ignaciobarrau\documents\github\simplepbi\simplepbi\fabric\appbackends\__init__.py
+

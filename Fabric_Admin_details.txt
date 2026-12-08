@@ -26,10 +26,114 @@ PACKAGE CONTENTS
 
 CLASSES
     builtins.object
+        Connections
         Domains
         Items
         Users
         Workspaces
+
+    class Connections(builtins.object)
+     |  Connections(token)
+     |
+     |  Simple library to use the api and obtain admin requests from it.
+     |
+     |  Methods defined here:
+     |
+     |  __init__(self, token)
+     |      Create a simplePBI object to request fabric admin API
+     |      Args:
+     |          token: String
+     |              Bearer Token to use the Rest API
+     |
+     |  add_connection_role_assignment(self, connection_id, role, principal)
+     |      Adds a role assignment for the specified connection.
+     |      ### Parameters
+     |      ----
+     |      connection_id: str uuid
+     |          The connection id.
+     |      role: str
+     |          The role to assign.
+     |      principal: dict
+     |          Dict with id and usertype like: {"id": "[User uuid]", "type": "User"}}, type examples: User, ServicePrincipal, Group, etc
+     |      ### Returns
+     |      ----
+     |      Dict:
+     |          A dictionary containing the result of the role assignment.
+     |
+     |  delete_connection(self, connection_id)
+     |      Deletes the specified connection.
+     |      ### Parameters
+     |      ----
+     |      connection_id: str uuid
+     |          The connection id.
+     |      ### Returns
+     |      ----
+     |      Dict:
+     |          A dictionary containing the result of the deletion.
+     |
+     |  delete_connection_role_assignment(self, connection_id, role_assignment_id)
+     |      Deletes a role assignment for the specified connection.
+     |      ### Parameters
+     |      ----
+     |      connection_id: str uuid
+     |          The connection id.
+     |      role_assignment_id: str uuid
+     |          The role assignment id to delete.
+     |      ### Returns
+     |      ----
+     |      Dict:
+     |          A dictionary containing the result of the deletion.
+     |
+     |  get_connection(self, connection_id)
+     |      Retrieves the specified connection.
+     |      ### Parameters
+     |      ----
+     |      connection_id: str uuid
+     |          The connection id.
+     |      ### Returns
+     |      ----
+     |      Dict:
+     |          A dictionary containing the connection details.
+     |
+     |  get_connection_role_assignments(self, connection_id, role_assignment_id)
+     |      Retrieves the specified role assignment for a connection.
+     |      ### Parameters
+     |      ----
+     |      connection_id: str uuid
+     |          The connection id.
+     |      role_assignment_id: str uuid
+     |          The role assignment id.
+     |      ### Returns
+     |      ----
+     |      Dict:
+     |          A dictionary containing the role assignment details.
+     |
+     |  list_connection_role_assignment(self, connection_id)
+     |      Lists all role assignments for the specified connection.
+     |      ### Parameters
+     |      ----
+     |      connection_id: str uuid
+     |          The connection id.
+     |      ### Returns
+     |      ----
+     |      Dict:
+     |          A dictionary containing all the role assignments for the connection.
+     |
+     |  list_connections(self)
+     |      Lists all connections available.
+     |      ### Returns
+     |      ----
+     |      Dict:
+     |          A dictionary containing all the connections.
+     |
+     |  ----------------------------------------------------------------------
+     |  Data descriptors defined here:
+     |
+     |  __dict__
+     |      dictionary for instance variables
+     |
+     |  __weakref__
+     |      list of weak references to the object
 
     class Domains(builtins.object)
      |  Domains(token)

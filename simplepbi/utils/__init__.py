@@ -850,6 +850,8 @@ def save_files_from_api_response(response_json, output_dir, item_name, item_type
         item_type = 'SemanticModel'
     elif case == 'semanticmodel':
         item_type = 'SemanticModel'
+    elif case == 'orgapp':
+        item_type = 'OrgApp'
     else:
         raise ValueError(f"Invalid item type: {item_type}")
 
